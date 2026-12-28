@@ -1,0 +1,41 @@
+core/codemod/test/engines.test.mjs
+  ai_agent 26
+engines/livekit/build/Dockerfile.agent
+  ai_agent 1-2,5,7-8,11
+AGENTS.md
+  ai_agent 86-88,317-320
+engines/livekit/console/src/lib/server/livekit.ts
+  ai_agent 9-10
+core/installer/test/lib.test.sh
+  ai_agent 96-98
+engines/livekit/hooks/prepare
+  ai_agent 16,32-34,39
+README.md
+  ai_agent 30
+engines/livekit/README.md
+  ai_agent 5-13,21-22
+engines/livekit/compose.yaml
+  ai_agent 1-77
+docs/adding-an-engine.md
+  ai_agent 13
+engines/livekit/test/ui.spec.mjs
+  ai_agent 1-111
+install.sh
+  ai_agent 92
+core/installer/smoke.sh
+  ai_agent 45-46
+engines/livekit/build/build.sh
+  ai_agent 1-29
+engines/livekit/Caddyfile
+  ai_agent 1-11
+engines/livekit/build/Dockerfile.console
+  ai_agent 1-26
+engines/livekit/engine.json
+  ai_agent 17-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "0e49c3abbb6c5c7de3702419a177cad72e007db1",
+  "prompts": {}
+}
