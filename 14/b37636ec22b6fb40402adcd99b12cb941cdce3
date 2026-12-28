@@ -1,0 +1,17 @@
+engines/dograh/hooks/apply-brand
+  ai_agent 1-7
+engines/dograh/hooks/create-admin
+  ai_agent 48-52
+core/wizard/Dockerfile
+  ai_agent 4
+core/wizard/brand_files.py
+  ai_agent 1-69
+core/wizard/test/test_brand_files.py
+  ai_agent 1-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "14b37636ec22b6fb40402adcd99b12cb941cdce3",
+  "prompts": {}
+}
