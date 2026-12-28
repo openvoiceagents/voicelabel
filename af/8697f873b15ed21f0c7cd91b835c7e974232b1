@@ -1,0 +1,41 @@
+engines/dograh/codemod/overlay/ui/src/components/rb/host.ts
+  ai_agent 1-6,8,10,13-26,39-44
+core/runtime/next/src/rb/shell/navigation.ts
+  ai_agent 1-31
+core/runtime/next/src/rb/shell/RbTopNav.tsx
+  ai_agent 1-64
+core/codemod/rebrand.mjs
+  ai_agent 7,45-48
+engines/dograh/engine.json
+  ai_agent 9
+engines/dograh/codemod/overlay/ui/src/components/BrandLogo.tsx
+  ai_agent 1-2
+core/runtime/next/src/rb/shell/RbSubNav.tsx
+  ai_agent 1-45
+core/runtime/next/src/rb/screens/team/MemberRoleSelect.tsx
+  ai_agent 1-23
+core/runtime/next/src/rb/shell/RbRail.tsx
+  ai_agent 1-64
+engines/dograh/codemod/overlay/ui/src/components/layout/AppSidebar.tsx
+  ai_agent 2-3,9,13,15-17
+core/runtime/next/src/rb/shell/RbPageGuard.tsx
+  ai_agent 1-21
+core/runtime/next/src/rb/shell/ThemeToggle.tsx
+  ai_agent 1-20
+core/runtime/next/src/rb/shell/BrandLogo.tsx
+  ai_agent 1-20
+core/runtime/next/src/rb/screens/team/roles.ts
+  ai_agent 1-13
+core/runtime/next/src/rb/screens/team/AddMemberSection.tsx
+  ai_agent 1-82
+core/runtime/next/src/rb/shell/RbSidebar.tsx
+  ai_agent 1-110
+engines/dograh/codemod/rules.json
+  ai_agent 280,289-290,423,460
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "af8697f873b15ed21f0c7cd91b835c7e974232b1",
+  "prompts": {}
+}
