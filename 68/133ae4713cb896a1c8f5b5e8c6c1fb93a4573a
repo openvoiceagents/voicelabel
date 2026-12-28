@@ -1,0 +1,15 @@
+engines/dograh/build/Dockerfile.ui
+  ai_agent 20
+AGENTS.md
+  ai_agent 189
+.github/workflows/README.md
+  ai_agent 5
+engines/dograh/build/build.sh
+  ai_agent 17-18,23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "68133ae4713cb896a1c8f5b5e8c6c1fb93a4573a",
+  "prompts": {}
+}
