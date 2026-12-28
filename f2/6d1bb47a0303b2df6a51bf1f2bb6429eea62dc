@@ -1,0 +1,123 @@
+engines/livekit/console/src/instrumentation.ts
+  ai_agent 1-4
+engines/livekit/console/src/components/ui/checkbox.tsx
+  ai_agent 1-31
+engines/livekit/console/src/app/api/auth/login/route.ts
+  ai_agent 1-30
+engines/livekit/console/tsconfig.json
+  ai_agent 1-21
+engines/livekit/console/src/app/api/access/route.ts
+  ai_agent 1-13
+engines/livekit/console/src/components/ui/dropdown-menu.tsx
+  ai_agent 1-256
+engines/livekit/console/src/app/api/auth/logout/route.ts
+  ai_agent 1-12
+engines/livekit/console/src/app/layout.tsx
+  ai_agent 1-40
+core/guard/guard.mjs
+  ai_agent 9,63-64
+engines/livekit/console/src/components/ui/textarea.tsx
+  ai_agent 1-17
+engines/livekit/console/src/app/(app)/layout.tsx
+  ai_agent 1-11
+engines/livekit/console/src/app/login/LoginForm.tsx
+  ai_agent 1-46
+engines/livekit/console/src/components/ui/card.tsx
+  ai_agent 1-91
+engines/livekit/console/src/components/ui/alert-dialog.tsx
+  ai_agent 1-196
+engines/livekit/console/src/components/ui/sonner.tsx
+  ai_agent 1-40
+engines/livekit/console/src/app/globals.css
+  ai_agent 1-103
+engines/livekit/console/src/components/ui/tooltip.tsx
+  ai_agent 1-56
+engines/livekit/console/src/components/ui/table.tsx
+  ai_agent 1-115
+engines/livekit/console/src/components/ui/badge.tsx
+  ai_agent 1-47
+engines/livekit/hooks/prepare
+  ai_agent 1-78
+core/installer/test/lib.test.sh
+  ai_agent 76-78,92-98
+engines/livekit/codemod/rules.json
+  ai_agent 1-28
+engines/livekit/console/src/components/ui/button.tsx
+  ai_agent 1-63
+engines/livekit/console/package.json
+  ai_agent 1-32
+engines/livekit/console/src/components/ThemeProvider.tsx
+  ai_agent 1-9
+engines/livekit/console/src/lib/utils.ts
+  ai_agent 1-7
+engines/livekit/console/src/lib/server/limit.ts
+  ai_agent 1-14
+engines/livekit/console/src/components/ui/tabs.tsx
+  ai_agent 1-90
+engines/livekit/console/components.json
+  ai_agent 1-21
+engines/livekit/console/package-lock.json
+  ai_agent 1-3594
+engines/livekit/console/src/lib/server/http.ts
+  ai_agent 1-23
+engines/livekit/README.md
+  ai_agent 1-21
+engines/livekit/engine.json
+  ai_agent 1-19
+engines/livekit/hooks/close-signup
+  ai_agent 1-6
+engines/livekit/console/src/lib/server/password.ts
+  ai_agent 1-30
+engines/livekit/console/src/lib/roles.ts
+  ai_agent 1-31
+engines/livekit/console/postcss.config.mjs
+  ai_agent 1-2
+engines/livekit/console/src/app/api/setup/admin/route.ts
+  ai_agent 1-33
+engines/livekit/console/src/app/login/page.tsx
+  ai_agent 1-31
+engines/livekit/console/src/components/ui/select.tsx
+  ai_agent 1-189
+engines/livekit/console/src/components/ui/label.tsx
+  ai_agent 1-23
+engines/livekit/console/src/app/api/auth/password/route.ts
+  ai_agent 1-27
+engines/livekit/console/next.config.ts
+  ai_agent 1-11
+engines/livekit/console/src/components/ui/dialog.tsx
+  ai_agent 1-158
+engines/livekit/console/src/components/ui/switch.tsx
+  ai_agent 1-34
+core/test.sh
+  ai_agent 10
+engines/livekit/console/src/components/ui/input.tsx
+  ai_agent 1-20
+engines/README.md
+  ai_agent 8
+engines/livekit/console/src/lib/server/session.ts
+  ai_agent 1-48
+engines/livekit/console/src/lib/server/users.ts
+  ai_agent 1-61
+engines/livekit/console/src/app/(app)/page.tsx
+  ai_agent 1-11
+engines/livekit/test/console.test.mjs
+  ai_agent 1-53
+core/codemod/rebrand.mjs
+  ai_agent 70-72
+engines/livekit/console/src/components/ui/separator.tsx
+  ai_agent 1-27
+engines/livekit/hooks/create-admin
+  ai_agent 1-48
+engines/livekit/hooks/apply-brand
+  ai_agent 1-7
+engines/livekit/console/src/lib/server/db.ts
+  ai_agent 1-42
+engines/livekit/hooks/upgrade
+  ai_agent 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "f26d1bb47a0303b2df6a51bf1f2bb6429eea62dc",
+  "prompts": {}
+}
