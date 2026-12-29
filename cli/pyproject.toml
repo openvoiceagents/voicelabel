@@ -1,0 +1,43 @@
+# The voicelabel package on PyPI: the guided setup in voicelabel/ plus the cloud scripts and
+# templates from ../deploy, copied in at build time (hatch_build.py) so they are never duplicated.
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "voicelabel"
+dynamic = ["version"]
+description = "Rebrand open-source voice AI platforms as your own product, on your own server: a guided setup for AWS, Azure, Google Cloud or any Ubuntu server."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["voice-ai", "voice-agents", "white-label", "self-hosted", "rebranding", "livekit", "dograh", "deploy"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: System Administrators",
+  "Operating System :: POSIX",
+  "Programming Language :: Python :: 3",
+  "Topic :: Communications :: Telephony",
+  "Topic :: System :: Installation/Setup",
+]
+
+[project.urls]
+Homepage = "https://github.com/openvoiceagents/voicelabel"
+Source = "https://github.com/openvoiceagents/voicelabel"
+Issues = "https://github.com/openvoiceagents/voicelabel/issues"
+
+[project.scripts]
+voicelabel = "voicelabel.cli:main"
+
+[tool.hatch.version]
+path = "voicelabel/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["voicelabel"]
+
+[tool.hatch.build.targets.sdist]
+include = ["voicelabel", "test", "hatch_build.py", "README.md"]
+
+# hatch_build.py adds ../deploy (the cloud scripts and templates) and the license.
+[tool.hatch.build.hooks.custom]

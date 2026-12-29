@@ -17,6 +17,45 @@ SSH_FROM=""
 TEMPLATE_URL="${RB_TEMPLATE_URL:-https://raw.githubusercontent.com/openvoiceagents/voicelabel/main/deploy/azure/azuredeploy.json}"
 
 die() { printf 'Error: %s\n' "$*" >&2; exit 1; }
+# Progress for people, or, with RB_PROGRESS set (the voicelabel package), "@step <text>"
+# and "@result <key> <value>" lines that the package draws as a checklist.
+step() { if [ -n "${RB_PROGRESS:-}" ]; then echo "@step $*"; else echo "$*"; fi; }
+result() { if [ -n "${RB_PROGRESS:-}" ]; then echo "@result $1 $2"; fi; }
+# Waits until the server answers over HTTPS (the setup page is up), so the link works
+# the moment it is shown. Gives up after 15 minutes.
+wait_ready() {
+  step "Installing the platform (about 4 minutes)"
+  i=0
+  while [ "$i" -lt 90 ]; do
+    code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$1" || true)"
+    case "$code" in 2??|3??|401|403|404) [ -n "${RB_PROGRESS:-}" ] || echo; return 0 ;; esac
+    [ -n "${RB_PROGRESS:-}" ] || printf '.'
+    sleep 10; i=$((i + 1))
+  done
+  [ -n "${RB_PROGRESS:-}" ] || echo
+  return 1
+}
+# finish <setup link> <public IP> <delete command>: reports them, waits for the platform,
+# then shows the link.
+finish() {
+  result link "$1"; result ip "$2"; result delete "$3"
+  if wait_ready "${1%%\?*}"; then up=yes; else up=no; fi
+  result ready "$up"
+  [ -z "${RB_PROGRESS:-}" ] || return 0
+  if [ "$up" = yes ]; then printf '\nYour platform is ready. Open this private link to set it up:\n\n    %s\n\n' "$1"
+  else printf '\nThe server is up but the platform is slow to start. Try this link in a few minutes:\n\n    %s\n\n' "$1"
+  fi
+  echo "Anyone with the link can create the admin account, so keep it to yourself."
+  echo "To use your own domain, point its A record at $2 and enter it in the setup wizard."
+  echo "To remove everything later: $3"
+}
+ready() {
+  if wait_ready "${1%%\?*}"; then
+    printf '\nYour platform is ready. Open this private link to set it up:\n\n    %s\n\n' "$1"
+  else
+    printf '\nThe server is up but the platform is slow to start. Try this link in a few minutes:\n\n    %s\n\n' "$1"
+  fi
+}
 while [ $# -gt 0 ]; do
   case "$1" in
     --engine) ENGINE="$2"; shift 2 ;;
@@ -39,16 +78,13 @@ if [ -f "$HERE/azuredeploy.json" ]; then cp "$HERE/azuredeploy.json" "$TEMPLATE"
 else curl -fsSL "$TEMPLATE_URL" -o "$TEMPLATE" || die "Could not download $TEMPLATE_URL"
 fi
 
-echo "Creating resource group $NAME in $LOCATION ($ENGINE, $SIZE, ${DISK} GB disk)"
+step "Making a resource group in $LOCATION"
 az group create --name "$NAME" --location "$LOCATION" --output none
 
-echo "Creating the server (about 3 minutes)"
+step "Creating the server, IP and firewall ($SIZE, ${DISK} GB disk, about 3 minutes)"
 az deployment group create --resource-group "$NAME" --name "$NAME" --template-file "$TEMPLATE" \
   --parameters engine="$ENGINE" vmSize="$SIZE" diskSizeGB="$DISK" sshFrom="$SSH_FROM" --output none \
   || die "the deployment failed (see Deployments in resource group $NAME). Delete it with: az group delete --name $NAME"
 
 out() { az deployment group show --resource-group "$NAME" --name "$NAME" --query "properties.outputs.$1.value" --output tsv; }
-printf '\nServer created. In about 3 more minutes, open this private link to set up your platform:\n\n    %s\n\n' "$(out setupLink)"
-echo "Anyone with the link can create the admin account, so keep it to yourself."
-echo "To use your own domain, point its A record at $(out publicIp) and enter it in the setup wizard."
-echo "To remove everything later: az group delete --name $NAME"
+finish "$(out setupLink)" "$(out publicIp)" "az group delete --name $NAME"

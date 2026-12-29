@@ -6,6 +6,7 @@
 # Upstream engine checkouts and build output
 .work/
 dist/
+*.egg-info/
 
 # Tooling
 node_modules/

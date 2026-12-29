@@ -14,6 +14,8 @@ echo "== Python: backend codemod, guard, wizard, engines"
 for d in engines/*/test; do
   if ls "$d"/test_*.py >/dev/null 2>&1; then "$PY" -m unittest discover -s "$d" -p 'test_*.py'; fi
 done
+echo "== Python: the voicelabel package (guided cloud setup)"
+PYTHONPATH=cli "$PY" -m unittest discover -s cli/test -p 'test_*.py'
 echo "== Security: secrets, risky code, open console routes"
 node core/security/scan.mjs
 echo "== Shell: installer helpers and hooks"

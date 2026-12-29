@@ -168,6 +168,7 @@ upstream tag ──► codemod ──► guard ──► image build ──► i
 | `engines/<id>/` | One upstream: `engine.json`, `compose.yaml`, `Caddyfile`, `codemod/` (rules and overlay files), `hooks/`, `build/` | `docs/adding-an-engine.md`, `engines/<id>/README.md` |
 | `engines/livekit/console/`, `agent/` | LiveKit has no open-source dashboard, so the UI is our own Next.js console (`"ui": {"source": "engine"}`). `agent/` is the Python program that answers calls; it reads each agent's settings and keys from the console's `/api/worker/` routes with `AGENT_TOKEN` | `engines/livekit/README.md` |
 | `deploy/` | AWS, Azure and Google Cloud: create a VM and call `install.sh`, nothing else | `deploy/README.md` |
+| `cli/` | The `voicelabel` PyPI package: a guided terminal setup (menus, checks, live steps, saved link, delete) that runs the `deploy/` scripts. Standard library only, Python 3.9+. Published by `publish-cli.yml` on a `cli-v*` tag | `cli/README.md` |
 | `docs/` | `hosting.md`, `adding-an-engine.md` | |
 | `.github/workflows/` | `build.yml` (tests, rebrand, build, install, smoke test, publish), `watch-upstream.yml` (weekly upstream check) | `.github/workflows/README.md` |
 | `.work/` | Upstream checkouts and build output. Not committed. | |

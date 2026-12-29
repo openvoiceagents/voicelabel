@@ -17,6 +17,45 @@ SSH_FROM=""
 TEMPLATE_URL="${RB_TEMPLATE_URL:-https://raw.githubusercontent.com/openvoiceagents/voicelabel/main/deploy/aws/template.yaml}"
 
 die() { printf 'Error: %s\n' "$*" >&2; exit 1; }
+# Progress for people, or, with RB_PROGRESS set (the voicelabel package), "@step <text>"
+# and "@result <key> <value>" lines that the package draws as a checklist.
+step() { if [ -n "${RB_PROGRESS:-}" ]; then echo "@step $*"; else echo "$*"; fi; }
+result() { if [ -n "${RB_PROGRESS:-}" ]; then echo "@result $1 $2"; fi; }
+# Waits until the server answers over HTTPS (the setup page is up), so the link works
+# the moment it is shown. Gives up after 15 minutes.
+wait_ready() {
+  step "Installing the platform (about 4 minutes)"
+  i=0
+  while [ "$i" -lt 90 ]; do
+    code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$1" || true)"
+    case "$code" in 2??|3??|401|403|404) [ -n "${RB_PROGRESS:-}" ] || echo; return 0 ;; esac
+    [ -n "${RB_PROGRESS:-}" ] || printf '.'
+    sleep 10; i=$((i + 1))
+  done
+  [ -n "${RB_PROGRESS:-}" ] || echo
+  return 1
+}
+# finish <setup link> <public IP> <delete command>: reports them, waits for the platform,
+# then shows the link.
+finish() {
+  result link "$1"; result ip "$2"; result delete "$3"
+  if wait_ready "${1%%\?*}"; then up=yes; else up=no; fi
+  result ready "$up"
+  [ -z "${RB_PROGRESS:-}" ] || return 0
+  if [ "$up" = yes ]; then printf '\nYour platform is ready. Open this private link to set it up:\n\n    %s\n\n' "$1"
+  else printf '\nThe server is up but the platform is slow to start. Try this link in a few minutes:\n\n    %s\n\n' "$1"
+  fi
+  echo "Anyone with the link can create the admin account, so keep it to yourself."
+  echo "To use your own domain, point its A record at $2 and enter it in the setup wizard."
+  echo "To remove everything later: $3"
+}
+ready() {
+  if wait_ready "${1%%\?*}"; then
+    printf '\nYour platform is ready. Open this private link to set it up:\n\n    %s\n\n' "$1"
+  else
+    printf '\nThe server is up but the platform is slow to start. Try this link in a few minutes:\n\n    %s\n\n' "$1"
+  fi
+}
 while [ $# -gt 0 ]; do
   case "$1" in
     --engine) ENGINE="$2"; shift 2 ;;
@@ -41,14 +80,14 @@ else curl -fsSL "$TEMPLATE_URL" -o "$TEMPLATE" || die "Could not download $TEMPL
 fi
 
 a() { aws --region "$REGION" "$@"; }
-echo "Creating stack $NAME in $REGION ($ENGINE, $TYPE, ${DISK} GB disk)"
+step "Creating the server, IP and firewall in $REGION ($TYPE, ${DISK} GB disk)"
 a cloudformation create-stack --stack-name "$NAME" --template-body "file://$TEMPLATE" \
   --parameters ParameterKey=Engine,ParameterValue="$ENGINE" \
                ParameterKey=InstanceType,ParameterValue="$TYPE" \
                ParameterKey=DiskSizeGiB,ParameterValue="$DISK" \
                ParameterKey=SshFrom,ParameterValue="$SSH_FROM" >/dev/null
 
-echo "Waiting for the server (about 3 minutes)"
+step "Starting the server (about 3 minutes)"
 if ! a cloudformation wait stack-create-complete --stack-name "$NAME"; then
   echo "The stack failed. First error:" >&2
   a cloudformation describe-stack-events --stack-name "$NAME" --output text \
@@ -57,7 +96,4 @@ if ! a cloudformation wait stack-create-complete --stack-name "$NAME"; then
 fi
 
 out() { a cloudformation describe-stacks --stack-name "$NAME" --output text --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue"; }
-printf '\nServer created. In about 3 more minutes, open this private link to set up your platform:\n\n    %s\n\n' "$(out SetupLink)"
-echo "Anyone with the link can create the admin account, so keep it to yourself."
-echo "To use your own domain, point its A record at $(out PublicIp) and enter it in the setup wizard."
-echo "To remove everything later: aws cloudformation delete-stack --region $REGION --stack-name $NAME"
+finish "$(out SetupLink)" "$(out PublicIp)" "aws cloudformation delete-stack --region $REGION --stack-name $NAME"

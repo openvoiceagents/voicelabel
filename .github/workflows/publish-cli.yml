@@ -1,0 +1,56 @@
+# Publishes the voicelabel package (cli/) to PyPI when a tag like cli-v0.1.0 is pushed.
+# Uses PyPI trusted publishing: no PyPI password or token is stored anywhere. Before the
+# first release, add this repository and workflow as a trusted publisher on pypi.org.
+name: publish-cli
+
+on:
+  push:
+    tags: ["cli-v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: PYTHONPATH=cli python -m unittest discover -s cli/test -p 'test_*.py'
+
+  build:
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check the tag matches the package version
+        run: |
+          v="$(sed -n 's/^__version__ = "\(.*\)"/\1/p' cli/voicelabel/__init__.py)"
+          [ "cli-v$v" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME does not match version $v in cli/voicelabel/__init__.py"; exit 1; }
+      - run: pip install build==1.2.2.post1 hatchling==1.27.0
+      - run: python -m build --no-isolation --outdir dist cli
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
