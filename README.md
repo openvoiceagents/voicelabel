@@ -58,13 +58,13 @@ Each one ends with a private setup link where you enter your name, logo, colors 
 2. Run:
 
    ```bash
-   pip install voicelabel && voicelabel
+   pip install voicelabel && python3 -m voicelabel
    ```
 
 3. Answer three questions with the arrow keys (where, which platform, how big) and confirm.
 4. Open the setup link it prints when the platform is ready.
 
-Afterwards, only if you need them: `voicelabel status` shows the link again, `voicelabel delete` removes everything it created. [voicelabel on PyPI](https://pypi.org/project/voicelabel/)
+Afterwards, only if you need them: `python3 -m voicelabel status` shows the link again, `python3 -m voicelabel delete` removes everything it created. Have pipx? `pipx run voicelabel` does the same in one word less. [voicelabel on PyPI](https://pypi.org/project/voicelabel/)
 
 </details>
 
@@ -162,7 +162,7 @@ Every option and command: [deploy/](deploy/). To upgrade later, run the same lin
 
 **How do I white-label LiveKit?** Add `-s -- --engine livekit` to the install line. You get a branded console on LiveKit's media server, SIP and Agents, with your own provider keys and no LiveKit Cloud. [More](docs/faq.md#how-do-i-white-label-livekit)
 
-**How do I deploy my voice AI platform on AWS?** Open CloudShell in the AWS console, run the AWS line from Install above (or `pip install voicelabel && voicelabel`), and open the link it prints about 7 minutes later. No S3 bucket needed. [More](docs/faq.md#how-do-i-deploy-my-voice-ai-platform-on-aws)
+**How do I deploy my voice AI platform on AWS?** Open CloudShell in the AWS console, run the AWS line from Install above (or `pip install voicelabel && python3 -m voicelabel`), and open the link it prints about 7 minutes later. No S3 bucket needed. [More](docs/faq.md#how-do-i-deploy-my-voice-ai-platform-on-aws)
 
 **Is it a hosted service?** No. Everything runs on a server you control. Voicelabel hosts nothing and takes no cut.
 

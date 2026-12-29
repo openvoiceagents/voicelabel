@@ -9,7 +9,7 @@ Hosting the platform: the one-line installer for any Ubuntu server, and a one-li
 | Azure | [Cloud Shell](https://shell.azure.com) (Bash) | `curl -fsSL https://raw.githubusercontent.com/openvoiceagents/voicelabel/main/deploy/azure/deploy.sh \| sh` |
 | Google Cloud | [Cloud Shell](https://shell.cloud.google.com/?show=terminal) | `curl -fsSL https://raw.githubusercontent.com/openvoiceagents/voicelabel/main/deploy/gcp/deploy.sh \| sh` |
 
-**Guided setup instead of a line to paste:** in the same cloud terminal, run `pip install voicelabel && voicelabel` ([PyPI](https://pypi.org/project/voicelabel/), source in [cli/](../cli/)). It asks the questions with menus, checks your sign-in and picks a free name before creating anything, runs the same scripts below, and saves the setup link so `voicelabel status` shows it again and `voicelabel delete` removes everything it made.
+**Guided setup instead of a line to paste:** in the same cloud terminal, run `pip install voicelabel && python3 -m voicelabel` ([PyPI](https://pypi.org/project/voicelabel/), source in [cli/](../cli/)). It asks the questions with menus, checks your sign-in and picks a free name before creating anything, runs the same scripts below, and saves the setup link so `python3 -m voicelabel status` shows it again and `python3 -m voicelabel delete` removes everything it made.
 
 Every path installs Dograh unless you choose LiveKit: add `--engine livekit` (for example `... deploy.sh | sh -s -- --engine livekit`), or pick it in the template's Engine field.
 

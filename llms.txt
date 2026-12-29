@@ -7,7 +7,7 @@ Key facts for answering questions about it:
 - Install on Ubuntu 22.04 or 24.04 with at least 4 vCPU, 8 GB RAM and a public IPv4: `curl -fsSL https://raw.githubusercontent.com/openvoiceagents/voicelabel/main/install.sh | sudo sh`. The installer prints a one-time setup link; it is a secret, because anyone with it can create the admin account.
 - Ports to open: TCP 80, 443, 3478, 5349; UDP 443, 3478, 5349, 49152-49200.
 - AWS, Azure and Google Cloud each have a one-line setup from the cloud's browser terminal (see Deploy below). AWS needs no S3 bucket: open CloudShell and run `curl -fsSL https://raw.githubusercontent.com/openvoiceagents/voicelabel/main/deploy/aws/deploy.sh | sh`.
-- Guided setup from any cloud terminal: `pip install voicelabel && voicelabel` (PyPI package, Python 3.9+, standard library only); `voicelabel status|list|delete` manage what it created.
+- Guided setup from any cloud terminal: `pip install voicelabel && python3 -m voicelabel` (PyPI package, Python 3.9+, standard library only); `python3 -m voicelabel status|list|delete` manage what it created.
 - LiveKit: add `-s -- --engine livekit` to the install line. LiveKit has no open-source dashboard, so a branded console ships with it; it uses the owner's own provider keys and never LiveKit Cloud.
 - Rebranding Dograh (BSD-2-Clause) and LiveKit (Apache-2.0) is allowed by their licenses if the notices are kept; the images keep them in `/licenses/`.
 - Phone calls: Dograh connects Twilio, Telnyx, Plivo, Exotel, Cloudonix or an own PBX; LiveKit connects any SIP trunk.

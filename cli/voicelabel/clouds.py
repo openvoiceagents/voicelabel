@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import os
 import re
+import shutil
 import subprocess
 from typing import Dict, List, Optional, Sequence, Tuple
 
@@ -14,15 +15,21 @@ Run = Tuple[int, str, str]
 
 
 def run(cmd: Sequence[str], timeout: int = 60) -> Run:
-    """Runs a cloud CLI command and returns (exit code, stdout, stderr); never raises."""
+    """Runs a cloud CLI command and returns (exit code, stdout, stderr); never raises.
+    No keyboard input: a question the tool asks (gcloud offers to turn on an API) would
+    wait unseen, so it gets end-of-input and its default answer instead."""
     try:
-        p = subprocess.run(list(cmd), capture_output=True, text=True, timeout=timeout)
+        p = subprocess.run(list(cmd), capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
         return p.returncode, p.stdout.strip(), p.stderr.strip()
     except FileNotFoundError:
         return 127, "", f"{cmd[0]} is not installed"
     except subprocess.TimeoutExpired:
         return 124, "", f"{cmd[0]} did not answer within {timeout} seconds"
 
+
+# How to run this program again from here: pip in a cloud shell puts the voicelabel command
+# in ~/.local/bin, which is often not on PATH, while python3 -m voicelabel always works.
+CMD = "voicelabel" if shutil.which("voicelabel") else "python3 -m voicelabel"
 
 CLOUDS: Dict[str, Dict] = {
     "aws": {
@@ -104,7 +111,7 @@ def signed_in(cloud: str) -> Tuple[bool, str]:
     if cloud == "azure":
         code, o, e = run(["az", "account", "show", "--query", "name", "--output", "tsv"])
         return (code == 0, f"subscription {o}" if code == 0 else e)
-    code, o, e = run(["gcloud", "auth", "list", "--filter=status:ACTIVE", "--format=value(account)"])
+    code, o, e = run(["gcloud", "--quiet", "auth", "list", "--filter=status:ACTIVE", "--format=value(account)"])
     return (code == 0 and bool(o), o.splitlines()[0] if code == 0 and o else (e or "no account signed in"))
 
 
@@ -112,16 +119,16 @@ def current_place(cloud: str, env: Dict[str, str]) -> Optional[str]:
     if cloud == "aws":
         return env.get("AWS_REGION") or env.get("AWS_DEFAULT_REGION") or run(["aws", "configure", "get", "region"])[1] or None
     if cloud == "gcp":
-        return run(["gcloud", "config", "get-value", "compute/zone"])[1] or None
+        return run(["gcloud", "--quiet", "config", "get-value", "compute/zone"])[1] or None
     return None
 
 
 def gcp_project() -> Optional[str]:
-    return run(["gcloud", "config", "get-value", "project"])[1] or None
+    return run(["gcloud", "--quiet", "config", "get-value", "project"])[1] or None
 
 
 def gcp_projects() -> List[str]:
-    code, o, _ = run(["gcloud", "projects", "list", "--format=value(projectId)", "--limit=20"])
+    code, o, _ = run(["gcloud", "--quiet", "projects", "list", "--format=value(projectId)", "--limit=20"])
     return o.split() if code == 0 else []
 
 
@@ -132,7 +139,7 @@ def taken(cloud: str, name: str, where: Optional[str], project: Optional[str]) -
         return run(cmd)[0] == 0
     if cloud == "azure":
         return run(["az", "group", "exists", "--name", name])[1] == "true"
-    cmd = ["gcloud", "compute", "instances", "describe", name, "--zone", where or "us-central1-a"] + (["--project", project] if project else [])
+    cmd = ["gcloud", "--quiet", "compute", "instances", "describe", name, "--zone", where or "us-central1-a"] + (["--project", project] if project else [])
     return run(cmd)[0] == 0
 
 
@@ -187,16 +194,16 @@ HINTS: List[Tuple[str, str, str]] = [
      "New accounts often may run only a few vCPUs. Choose the Standard size or another region, or ask your cloud for a higher limit (search 'quotas' in its console)."),
     (r"InsufficientInstanceCapacity|ZONE_RESOURCE_POOL_EXHAUSTED|SkuNotAvailable|not available in",
      "That server size is not available in this region right now.",
-     "Run voicelabel again and pick another region or zone."),
+     f"Run {CMD} again and pick another region or zone."),
     (r"AlreadyExists|already exists",
      "Something with this name already exists.",
-     "Run voicelabel again: it picks a free name. Or delete the old one with: voicelabel delete <name>"),
+     f"Run {CMD} again: it picks a free name. Or delete the old one with: {CMD} delete <name>"),
     (r"OptInRequired|PendingVerification|billing|BILLING|SubscriptionNotFound|not enabled for billing",
      "Your cloud account cannot create paid resources yet.",
-     "Add a payment method or finish account verification in your cloud's billing page, then run voicelabel again."),
+     f"Add a payment method or finish account verification in your cloud's billing page, then run {CMD} again."),
     (r"ExpiredToken|expired|login|InvalidClientTokenId|reauth",
      "Your cloud sign-in has expired.",
-     "Sign in again (in a cloud browser terminal, reload the page), then run voicelabel again."),
+     f"Sign in again (in a cloud browser terminal, reload the page), then run {CMD} again."),
 ]
 
 

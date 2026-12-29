@@ -9,6 +9,7 @@ import os
 import stat
 import tempfile
 import threading
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -55,6 +56,17 @@ class CloudTests(unittest.TestCase):
         cmds = clouds.delete_commands("gcp", "vp", "asia-south1-a")
         self.assertIn("asia-south1", cmds[1][0])
         self.assertEqual([required for _, required in cmds], [True, True, True, False, False])
+
+    def test_a_cloud_tool_that_asks_a_question_does_not_hang(self) -> None:
+        # gcloud asks "enable compute.googleapis.com? (y/N)" on a new project and waits.
+        with tempfile.TemporaryDirectory() as t:
+            tool = Path(t) / "gcloud"
+            tool.write_text('#!/bin/sh\necho "API not enabled. Enable it? (y/N)" >&2\nread answer || exit 1\n[ "$answer" = y ]\n')
+            tool.chmod(0o755)
+            with mock.patch.dict(os.environ, {"PATH": f"{t}:{os.environ['PATH']}"}):
+                started = time.monotonic()
+                self.assertFalse(clouds.taken("gcp", "vp", "asia-south1-a", "proj"))
+                self.assertLess(time.monotonic() - started, 5)
 
     def test_hints_name_the_fix(self) -> None:
         self.assertIn("limit", clouds.hint_for("An error occurred (VcpuLimitExceeded)")[0])

@@ -134,7 +134,7 @@ def choose_project(preset: Optional[str]) -> str:
         return project
     projects = clouds.gcp_projects()
     if not projects:
-        raise Stop("No Google Cloud project to put the server in.", "Create one at console.cloud.google.com/projectcreate (with billing turned on), then run voicelabel again.")
+        raise Stop("No Google Cloud project to put the server in.", f"Create one at console.cloud.google.com/projectcreate (with billing turned on), then run {clouds.CMD} again.")
     return ui.menu("\nWhich Google Cloud project?", [(p, p, "") for p in projects], projects[0])
 
 
@@ -154,7 +154,7 @@ def check_cloud(cloud: str, steps: ui.Steps) -> str:
 def summary(rows: Sequence[Sequence[str]], cloud: str, name: str) -> None:
     w = max(len(k) for k, _ in rows)
     ui.write()
-    ui.box([f"{ui.dim(k.ljust(w))}  {v}" for k, v in rows] + ["", (f"{clouds.CLOUDS[cloud]['label']} bills this server while it runs. Delete it any time: voicelabel delete {name}", ui.dim)], title="Ready to create")
+    ui.box([f"{ui.dim(k.ljust(w))}  {v}" for k, v in rows] + ["", (f"{clouds.CLOUDS[cloud]['label']} bills this server while it runs. Delete it any time: {clouds.CMD} delete {name}", ui.dim)], title="Ready to create")
 
 
 def deploy(a: argparse.Namespace) -> int:
@@ -183,7 +183,7 @@ def deploy(a: argparse.Namespace) -> int:
     name = clouds.free_name(target, a.name, where, project)
     if not name:
         steps.close(False)
-        raise Stop(f"{a.name} and the next 19 names are all in use.", "Pick another name: voicelabel --name my-platform")
+        raise Stop(f"{a.name} and the next 19 names are all in use.", f"Pick another name: {clouds.CMD} --name my-platform")
     steps.done(label=f"Name: {name}" + (f"  ({a.name} is in use)" if name != a.name else ""))
     steps.close()
 
@@ -260,15 +260,15 @@ def show_link(record: Dict) -> None:
     if ready:
         ui.box([ui.good(f"{ui.TICK} Your platform is ready."), "", "Open this private link to add your name, logo, colors and admin account:"], title="Done", tone=ui.good)
     else:
-        ui.box([ui.warn("The server is up; the platform is still starting."), "", "Open this link in a few minutes, or check with: " + ui.bold(f"voicelabel status {name}")], title="Almost there", tone=ui.warn)
+        ui.box([ui.warn("The server is up; the platform is still starting."), "", "Open this link in a few minutes, or check with: " + ui.bold(f"{clouds.CMD} status {name}")], title="Almost there", tone=ui.warn)
     # Outside the box, on its own line, so the terminal can make it clickable.
     ui.write(f"\n  {ui.accent(link)}\n")
     ui.note("Keep it private: anyone who has it can create the admin account. It works until the admin exists.")
     ui.write()
     if record.get("ip"):
         ui.write(f"  {ui.DOT} Your own domain: point its A record at {ui.bold(record['ip'])},\n    then enter the domain on the setup page.")
-    ui.write(f"  {ui.DOT} See this again:  {ui.bold(f'voicelabel status {name}')}")
-    ui.write(f"  {ui.DOT} Remove it all:   {ui.bold(f'voicelabel delete {name}')}")
+    ui.write(f"  {ui.DOT} See this again:  {ui.bold(f'{clouds.CMD} status {name}')}")
+    ui.write(f"  {ui.DOT} Remove it all:   {ui.bold(f'{clouds.CMD} delete {name}')}")
     ui.write()
 
 
@@ -280,13 +280,13 @@ def interrupted(record: Dict) -> int:
 
 def offer_cleanup(record: Dict, after_stop: bool = False) -> int:
     if not ui.INTERACTIVE:
-        ui.note(f"To remove what was created: voicelabel delete {record['name']}")
+        ui.note(f"To remove what was created: {clouds.CMD} delete {record['name']}")
         return 1
     keep = "Keep it" + (", it will finish by itself" if after_stop else ", to look at it")
-    pick = ui.menu("\nWhat now?", [("delete", "Delete what was created", "nothing left to pay for"), ("keep", keep, f"later: voicelabel status {record['name']}")], "delete")
+    pick = ui.menu("\nWhat now?", [("delete", "Delete what was created", "nothing left to pay for"), ("keep", keep, f"later: {clouds.CMD} status {record['name']}")], "delete")
     if pick == "delete":
         return remove(record)
-    ui.note(f"Kept. Check it with: voicelabel status {record['name']}  Remove it with: voicelabel delete {record['name']}")
+    ui.note(f"Kept. Check it with: {clouds.CMD} status {record['name']}  Remove it with: {clouds.CMD} delete {record['name']}")
     return 1
 
 
@@ -300,7 +300,7 @@ def remove(record: Dict) -> int:
             failed.append(err.splitlines()[-1] if err else " ".join(cmd))
     steps.close(not failed)
     if failed:
-        ui.error("Some parts could not be deleted.", f"Delete them in the {clouds.CLOUDS[record['cloud']]['label']} console, or try again: voicelabel delete {record['name']}", failed)
+        ui.error("Some parts could not be deleted.", f"Delete them in the {clouds.CLOUDS[record['cloud']]['label']} console, or try again: {clouds.CMD} delete {record['name']}", failed)
         return 1
     forget(record["name"])
     ui.write(ui.good(f"\n  {ui.TICK} Deleted. Nothing from {record['name']} is left running.\n"))
@@ -312,7 +312,7 @@ def remove(record: Dict) -> int:
 
 def install_here(engine: str) -> int:
     if not sys.platform.startswith("linux") or not Path("/etc/os-release").exists():
-        raise Stop("Installing here needs an Ubuntu server.", "Pick a cloud instead, or run voicelabel on your Ubuntu 22.04 or 24.04 server.")
+        raise Stop("Installing here needs an Ubuntu server.", "Pick a cloud instead, or run this on your Ubuntu 22.04 or 24.04 server.")
     if "ubuntu" not in Path("/etc/os-release").read_text().lower():
         raise Stop("This server is not Ubuntu.", "The platform installs on Ubuntu 22.04 or 24.04. Pick a cloud instead to get one.")
     ui.write()
@@ -338,10 +338,10 @@ def pick_saved(name: Optional[str]) -> Dict:
     if name:
         rec = load(name)
         if not rec:
-            raise Stop(f"No saved server named {name} in this terminal.", "See them with: voicelabel list. A server made elsewhere can be deleted in its cloud's console.")
+            raise Stop(f"No saved server named {name} in this terminal.", f"See them with: {clouds.CMD} list. A server made elsewhere can be deleted in its cloud's console.")
         return rec
     if not items:
-        raise Stop("No servers made from this terminal yet.", "Make one with: voicelabel")
+        raise Stop("No servers made from this terminal yet.", f"Make one with: {clouds.CMD}")
     if len(items) == 1:
         return items[0]
     return load(ui.menu("Which server?", [(r["name"], r["name"], f"{clouds.CLOUDS[r['cloud']]['label']}, {r.get('where', '')}") for r in items], items[-1]["name"])) or {}
@@ -354,7 +354,7 @@ def status(a: argparse.Namespace) -> int:
     rec["ready"] = "yes" if rec.get("link") and is_up(rec["link"]) else "no"
     steps.close(rec["ready"] == "yes")
     if not rec.get("link"):
-        raise Stop("This server never got as far as a setup link.", f"Remove it with: voicelabel delete {rec['name']}, then run voicelabel again.")
+        raise Stop("This server never got as far as a setup link.", f"Remove it with: {clouds.CMD} delete {rec['name']}, then run {clouds.CMD} again.")
     show_link(rec)
     return 0
 
@@ -362,7 +362,7 @@ def status(a: argparse.Namespace) -> int:
 def list_saved(_: argparse.Namespace) -> int:
     items = saved()
     if not items:
-        ui.write(ui.dim("  No servers made from this terminal yet. Make one with: voicelabel"))
+        ui.write(ui.dim(f"  No servers made from this terminal yet. Make one with: {clouds.CMD}"))
         return 0
     for r in items:
         ui.write(f"  {ui.bold(r['name'])}  {clouds.CLOUDS[r['cloud']]['label']}, {r.get('where') or ''}, {r.get('engine', '')}  {ui.dim(r.get('ip', ''))}")

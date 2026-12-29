@@ -149,9 +149,9 @@ so you never maintain a fork, and upstream fixes reach you without merging by ha
 To choose the region or platform, add options: `| sh -s -- --region ap-south-1 --engine livekit`.
 No S3 bucket or template upload is needed.
 
-Prefer menus? In CloudShell run `pip install voicelabel && voicelabel` instead. It walks you
+Prefer menus? In CloudShell run `pip install voicelabel && python3 -m voicelabel` instead. It walks you
 through region, platform and size, checks everything before creating anything, and
-`voicelabel delete` removes it all later.
+`python3 -m voicelabel delete` removes it all later.
 
 ### How do I deploy it on Azure?
 
