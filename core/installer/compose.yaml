@@ -1,0 +1,32 @@
+# Shared services: Caddy in front (TLS) and the setup wizard (first run only).
+services:
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      RB_HOST: ${RB_HOST}
+      RB_SITE: ${RB_SITE}
+      RB_TLS: ${RB_TLS_DIRECTIVE}
+    volumes:
+      - ./caddy:/etc/caddy:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+  wizard:
+    image: ${RB_WIZARD_IMAGE}
+    profiles: ["setup"]
+    restart: unless-stopped
+    environment:
+      RB_SETUP_TOKEN: ${RB_SETUP_TOKEN}
+      RB_ENGINE: ${RB_ENGINE}
+      RB_API_URL: ${RB_INTERNAL_API_URL}
+      RB_PUBLIC_URL: ${RB_PUBLIC_URL}
+    volumes:
+      - brand:/data/brand
+      - ./state:/state
+
+volumes:
+  caddy-data:
+  caddy-config:
+  brand:

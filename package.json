@@ -1,0 +1,21 @@
+{
+  "name": "voicelabel",
+  "private": true,
+  "type": "module",
+  "description": "Rebrand open-source voice AI platforms in one command",
+  "license": "Apache-2.0",
+  "scripts": {
+    "test": "sh core/test.sh",
+    "test:ui": "playwright test",
+    "rebrand": "node core/codemod/rebrand.mjs --engine",
+    "guard": "node core/guard/guard.mjs --engine",
+    "rebrand:dograh": "node core/codemod/rebrand.mjs --engine dograh",
+    "guard:dograh": "node core/guard/guard.mjs --engine dograh"
+  },
+  "dependencies": {
+    "ts-morph": "^26.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

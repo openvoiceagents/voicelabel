@@ -1,0 +1,40 @@
+/* A soft backdrop tinted by the brand, so the translucent layers have something to show. */
+html[data-rb-look="glass"] body {
+  font-family: var(--rb-font);
+  letter-spacing: -0.006em;
+  background:
+    radial-gradient(70rem 40rem at 0% -10%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 60%),
+    radial-gradient(60rem 36rem at 110% 0%, color-mix(in oklab, var(--primary) 9%, transparent), transparent 60%),
+    radial-gradient(50rem 30rem at 50% 120%, color-mix(in oklab, var(--primary) 7%, transparent), transparent 60%),
+    var(--background);
+  background-attachment: fixed;
+}
+html[data-rb-look="glass"] [data-slot="sidebar-inset"] { background: transparent; }
+html[data-rb-look="glass"] [data-slot="sidebar-inner"] {
+  background: var(--sidebar);
+  -webkit-backdrop-filter: var(--rb-glass-blur); backdrop-filter: var(--rb-glass-blur);
+  border: 0; border-radius: calc(var(--radius) * 1.5); box-shadow: var(--rb-shadow-1);
+}
+html[data-rb-look="glass"] [data-slot="sidebar-menu-button"] { border-radius: calc(var(--radius) * 0.67); font-weight: 500; }
+html[data-rb-look="glass"] [data-slot="sidebar-menu-button"].rb-active,
+html[data-rb-look="glass"] [data-slot="sidebar-menu-button"][data-active="true"] {
+  background: var(--primary); color: var(--primary-foreground); box-shadow: 0 1px 2px oklch(0 0 0 / 0.12);
+}
+html[data-rb-look="glass"] [data-slot="sidebar-menu-button"].rb-active svg { color: var(--primary-foreground); }
+html[data-rb-look="glass"] [data-slot="sidebar-group-label"] { font-size: 11px; font-weight: 600; color: var(--muted-foreground); }
+html[data-rb-look="glass"] main h1 { letter-spacing: -0.022em; }
+html[data-rb-look="glass"] main h1.text-3xl { font-size: 1.75rem; line-height: 2.1rem; font-weight: 700; }
+
+/* ---------------------------------------------------------------- navigation */
+
+/* Glass: Apple-style sidebar headings (sentence case, quiet). */
+html[data-rb-look="glass"] .rb-nav-label { font-size: 11px; font-weight: 600; letter-spacing: 0; color: color-mix(in oklab, var(--foreground) 45%, transparent); }
+html[data-rb-look="glass"] [data-slot="sidebar-menu-button"] svg { width: 18px; height: 18px; }
+
+/* Workspace switcher: a plain row, not a card. */
+html[data-rb-look="glass"] .rb-ws button { border: 0 !important; background: transparent !important; border-radius: calc(var(--radius) * 0.83); padding: 6px !important; }
+html[data-rb-look="glass"] .rb-ws button:hover { background: color-mix(in oklab, var(--foreground) 6%, transparent) !important; }
+html[data-rb-look="glass"] .rb-ws button > :first-child { border-radius: calc(var(--radius) * 0.67); }
+
+/* Glass: thin separator above the footer instead of a pill. */
+html[data-rb-look="glass"] [data-slot="sidebar-footer"] { border-top: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent); margin: 0 8px; padding: 10px 0 !important; }

@@ -1,0 +1,6 @@
+#!/bin/sh
+# close-signup: nothing to close. The console has no sign-up at all: the setup wizard
+# creates the owner, and after that only an admin adds people (Settings > Team).
+# stdin: {} (ignored).
+set -eu
+echo '{"ok": true}'

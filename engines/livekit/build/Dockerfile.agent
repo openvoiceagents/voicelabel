@@ -1,0 +1,12 @@
+# The agent program. Context: the repository root. The voice activity model is
+# downloaded at build time so a call never waits for it; the program runs unprivileged.
+FROM python:3.13-slim
+WORKDIR /app
+COPY engines/livekit/agent/requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+COPY engines/livekit/agent/agent.py engines/livekit/agent/services.py ./
+COPY LICENSE NOTICE THIRD_PARTY_NOTICES.md /licenses/
+RUN useradd --system --uid 10001 agent && python agent.py download-files
+USER agent
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+CMD ["python", "agent.py", "start"]

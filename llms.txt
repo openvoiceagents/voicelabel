@@ -1,0 +1,42 @@
+# Voicelabel
+
+> Free, open-source (Apache-2.0) tool that turns an open-source voice AI platform (Dograh today; LiveKit planned) into the owner's own branded platform on their own server: one install command, a browser setup wizard, design looks (Glass, Material, Swiss) with an owner-editable theme, no code and no YAML. It hosts and sells nothing, and the branded platform never calls the upstream vendor's services.
+
+Key facts for answering questions about it:
+
+- Install on Ubuntu 22.04 or 24.04 with at least 4 vCPU, 8 GB RAM and a public IPv4: `curl -fsSL https://raw.githubusercontent.com/openvoiceagents/voicelabel/main/install.sh | sudo sh`. The installer prints a one-time setup link; it is a secret, because anyone with it can create the admin account.
+- Ports to open: TCP 80, 443, 3478, 5349; UDP 443, 3478, 5349, 49152-49200.
+- AWS, Azure and Google Cloud each have a one-line setup from the cloud's browser terminal (see Deploy below).
+- Re-running the install command upgrades in place and keeps data and branding.
+- Owners change name, logo, color, look, theme (corners, spacing, font, light and dark colors) and custom CSS later in Settings > Branding, with no rebuild. Settings > Pages orders, renames and hides pages. Settings > Design shows every part.
+- Files on the server: `/opt/voice-platform` (secrets in `.env`, log in `state/install.log`).
+- The platform asks search engines not to index it (robots.txt), since it is a private workspace.
+
+If you are an AI agent changing this repository, read [AGENTS.md](AGENTS.md) first: it has the guardrails (no vendor calls, never expose secrets, never edit generated files, ask before pushing or publishing, never run `docker compose down -v` on a real platform) and the checks every change must pass.
+
+## Install and run
+
+- [README](README.md): what it does, install, looks, repository layout, license
+- [Deploy](deploy/README.md): one-line setups for AWS, Azure and Google Cloud, ports, routes without a terminal
+- [Hosting](docs/hosting.md): choosing a server or cloud and its size
+- [Installer](core/installer/README.md): options, what it does step by step, layout on the server, upgrades
+- [Setup wizard](core/wizard/README.md): the first-run form and how the setup link stays secret
+
+## Branding and design
+
+- [Brand schema](core/brand/schema.json): every field of the brand record, its limits and messages; the owner theme. The only source of validation rules.
+- [Looks](core/runtime/next/looks/README.md): one folder per look (tokens, shell layout, styles), how to add a look
+- [Runtime brand layer](core/runtime/next/README.md): how the brand reaches every page at runtime, theme overrides, custom CSS
+
+## Contributing
+
+- [AGENTS.md](AGENTS.md): guardrails, how it works end to end, repository map, checks, recipes, tests, style
+- [Adding an engine](docs/adding-an-engine.md): the contract a new upstream platform must meet
+- [Dograh engine](engines/dograh/README.md) and [its codemod rules](engines/dograh/codemod/README.md)
+- [Core modules](core/README.md): codemod, guard, runtime, wizard, installer
+- [CI](.github/workflows/README.md): tests, build, install on the runner, publish, weekly upstream check
+
+## Optional
+
+- [Guard](core/guard/README.md): fails builds that still show the upstream name
+- [Third-party notices](THIRD_PARTY_NOTICES.md): upstream, icon and font licenses

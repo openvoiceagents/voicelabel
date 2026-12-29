@@ -1,0 +1,94 @@
+# The rebranded Dograh platform. Used together with core/installer/compose.yaml
+# (Caddy and the setup wizard). Every value comes from the installer's .env.
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [pg-data:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres"], interval: 5s, timeout: 5s, retries: 30 }
+
+  redis:
+    image: redis:7
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD}", "--appendonly", "yes"]
+    volumes: [redis-data:/data]
+    healthcheck: { test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep -q PONG"], interval: 5s, timeout: 5s, retries: 30 }
+    environment: { REDIS_PASSWORD: "${REDIS_PASSWORD}" }
+
+  minio:
+    image: dograhai/minio:2026.09.22
+    restart: unless-stopped
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    volumes: [minio-data:/data]
+    healthcheck: { test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"], interval: 5s, timeout: 5s, retries: 30 }
+
+  api:
+    image: ${RB_REGISTRY}/dograh-api:${RB_IMAGE_TAG}
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: production
+      LOG_LEVEL: INFO
+      ENABLE_SIGNUP: ${ENABLE_SIGNUP:-true}
+      PUBLIC_BASE_URL: ${RB_PUBLIC_URL}
+      PUBLIC_HOST: ${RB_HOST}
+      BACKEND_API_ENDPOINT: ${RB_PUBLIC_URL}
+      DATABASE_URL: postgresql+asyncpg://postgres:${POSTGRES_PASSWORD}@postgres:5432/postgres
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+      MINIO_ENDPOINT: minio:9000
+      MINIO_PUBLIC_ENDPOINT: ${RB_PUBLIC_URL}
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      MINIO_BUCKET: voice-audio
+      MINIO_SECURE: "false"
+      FASTAPI_WORKERS: ${FASTAPI_WORKERS:-1}
+      FORWARDED_ALLOW_IPS: "*"
+      OSS_JWT_SECRET: ${OSS_JWT_SECRET}
+      TELEPHONY_WS_TOKEN_SECRET: ${TELEPHONY_WS_TOKEN_SECRET}
+      ENABLE_COTURN: "true"
+      TURN_HOST: ${RB_HOST}
+      TURN_SECRET: ${TURN_SECRET}
+      SERVER_IP: ${RB_PUBLIC_IP}
+      ENABLE_TELEMETRY: "false"
+      RB_BRAND_DIR: /data/brand
+    volumes: [brand:/data/brand:ro]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      minio: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health').read()\""]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 30s
+
+  ui:
+    image: ${RB_REGISTRY}/dograh-ui:${RB_IMAGE_TAG}
+    restart: unless-stopped
+    environment:
+      BACKEND_URL: http://api:8000
+      RB_UPDATE_IMAGES: ""
+    volumes: [brand:/data/brand]
+    depends_on: [api]
+
+  coturn:
+    image: coturn/coturn:4.8.0
+    restart: unless-stopped
+    command: ["-c", "/etc/coturn/turnserver.conf"]
+    volumes: ["./coturn/turnserver.conf:/etc/coturn/turnserver.conf:ro"]
+    ports:
+      - "3478:3478/udp"
+      - "3478:3478/tcp"
+      - "5349:5349/udp"
+      - "5349:5349/tcp"
+      - "49152-49200:49152-49200/udp"
+
+volumes:
+  pg-data:
+  redis-data:
+  minio-data:

@@ -1,0 +1,23 @@
+html[data-rb-look="material"] body { font-family: var(--rb-font); letter-spacing: 0.002em; }
+html[data-rb-look="material"] [data-slot="sidebar-inner"] { background: var(--sidebar); border: 0; }
+html[data-rb-look="material"] [data-slot="sidebar-container"] { border-right: 0 !important; }
+/* Navigation rail: a pill indicator behind the active icon. */
+html[data-rb-look="material"] [data-slot="sidebar-menu-button"] { border-radius: 9999px; font-weight: 500; }
+html[data-rb-look="material"] [data-slot="sidebar-menu-button"]:hover { background: color-mix(in oklab, var(--foreground) 8%, transparent); }
+html[data-rb-look="material"] [data-slot="sidebar-menu-button"].rb-active,
+html[data-rb-look="material"] [data-slot="sidebar-menu-button"][data-active="true"] {
+  background: var(--rb-primary-container); color: var(--rb-on-primary-container);
+}
+html[data-rb-look="material"] [data-slot="sidebar-menu-button"].rb-active svg { color: var(--rb-on-primary-container); }
+html[data-rb-look="material"] [data-slot="sidebar-group-label"] { font-size: 12px; font-weight: 500; letter-spacing: 0.01em; }
+html[data-rb-look="material"] main h1.text-3xl { font-size: 2rem; line-height: 2.5rem; font-weight: 400; letter-spacing: 0; }
+
+/* Material: primary tabs with a rounded indicator under the label. */
+html[data-rb-look="material"] .rb-subnav { position: sticky; top: 0; z-index: 20; background: var(--rb-surface, var(--background)); border-bottom: 1px solid var(--rb-outline, var(--border)); }
+html[data-rb-look="material"] .rb-subnav-inner { padding: 0 24px; max-width: 1400px; }
+html[data-rb-look="material"] .rb-subnav-tab { height: 48px; padding: 0 16px; font-size: 14px; font-weight: 500; letter-spacing: 0.01em; }
+html[data-rb-look="material"] .rb-subnav-tab:hover { background: color-mix(in oklab, var(--foreground) 5%, transparent); }
+html[data-rb-look="material"] .rb-subnav-tab[data-active] { color: var(--primary); }
+html[data-rb-look="material"] .rb-subnav-tab[data-active]::after {
+  content: ""; position: absolute; left: 16px; right: 16px; bottom: 0; height: 3px; border-radius: calc(var(--radius) * 0.25) calc(var(--radius) * 0.25) 0 0; background: var(--primary);
+}

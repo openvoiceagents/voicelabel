@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up your voice platform</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <h1>Set up your voice platform</h1>
+    <p class="muted">A few details and it's yours. You can change all of this later under Settings → Branding.</p>
+    <p id="platform" class="status" role="status" aria-live="polite">Checking the server…</p>
+  </header>
+
+  <div class="layout">
+    <form id="form" novalidate>
+      <section>
+        <h2><span class="n">1</span> Name</h2>
+        <label for="name">Platform name</label>
+        <input id="name" name="name" maxlength="60" required placeholder="Acme Voice" autocomplete="organization">
+        <label for="tagline">Tagline <span class="muted">(optional, shown on the sign-in page)</span></label>
+        <input id="tagline" name="tagline" maxlength="120" placeholder="Voice agents that answer, qualify and follow up.">
+      </section>
+
+      <section>
+        <h2><span class="n">2</span> Logo</h2>
+        <p class="muted">Optional. Without one, a logo is drawn from your name and color.</p>
+        <div class="files">
+          <div class="file"><span>Logo</span><small id="logo-name">PNG, SVG, JPEG or WebP, up to 1 MB</small><button type="button" data-pick="logo">Upload</button><input type="file" id="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden></div>
+          <div class="file"><span>Logo for dark backgrounds</span><small id="logo_dark-name">Optional</small><button type="button" data-pick="logo_dark">Upload</button><input type="file" id="logo_dark" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden></div>
+          <div class="file"><span>Favicon</span><small id="favicon-name">Optional, square</small><button type="button" data-pick="favicon">Upload</button><input type="file" id="favicon" accept="image/png,image/svg+xml,image/x-icon" hidden></div>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="n">3</span> Color and look</h2>
+        <label for="color">Brand color</label>
+        <div class="row"><input id="color" type="color" value="#4f46e5" aria-label="Pick brand color"><input id="color-hex" value="#4f46e5" aria-label="Brand color hex" maxlength="7"></div>
+        <fieldset class="looks">
+          <legend>Look</legend>
+          <!--LOOKS-->
+        </fieldset>
+      </section>
+
+      <section>
+        <h2><span class="n">4</span> Admin account</h2>
+        <label for="email">Admin email</label>
+        <input id="email" type="email" required autocomplete="username" placeholder="you@yourcompany.com">
+        <label for="password">Password</label>
+        <input id="password" type="password" required minlength="10" autocomplete="new-password" placeholder="At least 10 characters">
+        <label for="support">Support email shown to your users <span class="muted">(optional)</span></label>
+        <input id="support" type="email" autocomplete="off" placeholder="help@yourcompany.com">
+      </section>
+
+      <section>
+        <h2><span class="n">5</span> Domain <span class="muted">(optional)</span></h2>
+        <p class="muted">Leave empty to use <b id="current-host"></b>. To use your own, first point its DNS A record at this server.</p>
+        <label for="domain">Domain</label>
+        <input id="domain" placeholder="voice.yourcompany.com" autocomplete="off" spellcheck="false">
+      </section>
+
+      <p id="error" class="error" role="alert" hidden></p>
+      <button id="submit" type="submit" class="primary">Create my platform</button>
+    </form>
+
+    <aside aria-label="Preview">
+      <div class="preview" id="preview">
+        <div class="pv-side"><img id="pv-logo" alt=""><i></i><i class="on"></i><i></i><i></i></div>
+        <div class="pv-main"><b id="pv-name">Acme Voice</b><span id="pv-tagline">Voice agents</span><div class="pv-btn">New agent</div></div>
+      </div>
+      <p class="muted small">Preview of your brand. The full look applies once you sign in.</p>
+    </aside>
+  </div>
+
+  <div id="progress" class="progress" hidden>
+    <h2 id="progress-title">Setting things up</h2>
+    <ol id="steps">
+      <li data-step="waiting">Platform downloaded and started</li>
+      <li data-step="branding">Brand applied</li>
+      <li data-step="admin">Admin account created</li>
+      <li data-step="finishing">Public signup closed, platform switched on</li>
+    </ol>
+    <p id="progress-msg" class="muted"></p>
+  </div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

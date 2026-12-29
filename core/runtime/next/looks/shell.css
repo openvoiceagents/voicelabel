@@ -1,0 +1,85 @@
+/* App shell parts every look shares: navigation rail, page tabs, side panel handle,
+   account footer. A look's own shell.css adjusts them under html[data-rb-look="<id>"].
+   Colors come from the look's tokens (look.json) and the brand (RbHead). */
+
+html[data-rb-look] body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+/* =====================================================================
+   Helpers for the sign-in and home pages
+   ===================================================================== */
+.rb-glass-panel {
+  background: var(--card);
+  -webkit-backdrop-filter: var(--rb-glass-blur, blur(24px)); backdrop-filter: var(--rb-glass-blur, blur(24px));
+  box-shadow: var(--rb-shadow-2);
+}
+
+/* Material 3 navigation rail. */
+.rb-rail {
+  position: sticky; top: 0; z-index: 30; display: none; height: 100dvh; width: 88px; flex: none;
+  flex-direction: column; align-items: center; gap: 4px; padding: 12px 0 16px;
+  background: var(--rb-surface, var(--background));
+}
+@media (min-width: 768px) { .rb-rail { display: flex; } }
+.rb-rail-logo { display: grid; place-items: center; height: 48px; width: 48px; margin-bottom: 4px; }
+.rb-rail-fab {
+  display: grid; place-items: center; height: 56px; width: 56px; margin-bottom: 20px; border-radius: 16px;
+  background: var(--rb-primary-container); color: var(--rb-on-primary-container);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 4px 8px rgb(0 0 0 / 0.08);
+  transition: box-shadow 150ms, filter 150ms;
+}
+.rb-rail-fab:hover { box-shadow: 0 2px 4px rgb(0 0 0 / 0.14), 0 8px 16px rgb(0 0 0 / 0.1); filter: brightness(0.98); }
+.rb-rail-list { display: flex; flex-direction: column; gap: 12px; }
+.rb-rail-item { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 80px; color: var(--muted-foreground); }
+.rb-rail-indicator { display: grid; place-items: center; height: 32px; width: 56px; border-radius: 9999px; transition: background 150ms; }
+.rb-rail-item:hover .rb-rail-indicator { background: color-mix(in oklab, var(--foreground) 8%, transparent); }
+.rb-rail-item[data-active] { color: var(--foreground); }
+.rb-rail-item[data-active] .rb-rail-indicator { background: var(--rb-primary-container); color: var(--rb-on-primary-container); }
+.rb-rail-label { font-size: 12px; font-weight: 500; letter-spacing: 0.02em; line-height: 16px; }
+.rb-rail-item[data-active] .rb-rail-label { font-weight: 700; }
+.rb-rail-foot { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.rb-rail-icon-btn { border-radius: 9999px; }
+.rb-rail-avatar {
+  display: grid; place-items: center; height: 40px; width: 40px; border-radius: 9999px; font-size: 13px; font-weight: 600;
+  background: var(--rb-surface-3, var(--muted)); color: var(--foreground);
+}
+
+/* Pages of the current group, as tabs. */
+.rb-subnav-inner { display: flex; align-items: stretch; gap: 0; overflow-x: auto; scrollbar-width: none; }
+.rb-subnav-tab { position: relative; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; color: var(--muted-foreground); }
+.rb-subnav-tab:hover { color: var(--foreground); }
+.rb-subnav-tab[data-active] { color: var(--foreground); }
+.rb-subnav-icon { width: 18px; height: 18px; }
+
+/* ------------------------------------------------------------- side panel */
+
+/* Edge handle: collapse / expand. */
+[data-slot="sidebar-inner"]:has(> .rb-sidebar-handle) { position: relative; overflow: visible; }
+.rb-sidebar-handle {
+  position: absolute; top: 50%; right: -12px; z-index: 30; display: grid; place-items: center;
+  height: 24px; width: 24px; transform: translateY(-50%); border-radius: 9999px;
+  background: var(--background); color: var(--muted-foreground);
+  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 4px 12px rgb(0 0 0 / 0.08);
+  opacity: 0; transition: opacity 150ms, color 150ms, transform 150ms;
+}
+[data-slot="sidebar-inner"]:hover > .rb-sidebar-handle,
+.rb-sidebar-handle:focus-visible { opacity: 1; }
+.rb-sidebar-handle:hover { color: var(--foreground); transform: translateY(-50%) scale(1.08); }
+.rb-sidebar-handle:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* Account footer. */
+.rb-account { display: flex; align-items: center; gap: 4px; }
+.rb-account-collapsed { flex-direction: column; gap: 8px; }
+.rb-account-trigger {
+  display: flex; min-width: 0; flex: 1; align-items: center; gap: 10px; padding: 6px; border-radius: 10px; text-align: left;
+  transition: background 150ms;
+}
+.rb-account-trigger:hover, .rb-account-trigger[data-state="open"] { background: color-mix(in oklab, var(--foreground) 6%, transparent); }
+.rb-account-collapsed .rb-account-trigger { flex: none; padding: 2px; border-radius: 9999px; }
+.rb-account-avatar {
+  display: grid; place-items: center; height: 30px; width: 30px; flex: none; border-radius: 9999px;
+  font-size: 11px; font-weight: 600; color: var(--primary-foreground);
+  background: linear-gradient(135deg, color-mix(in oklab, var(--primary) 70%, white), var(--primary));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
+}
+.rb-account-theme { height: 30px; width: 30px; flex: none; border-radius: 8px; color: var(--muted-foreground); }
+.rb-account-theme:hover { color: var(--foreground); }

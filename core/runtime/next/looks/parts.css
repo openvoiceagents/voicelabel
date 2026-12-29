@@ -1,0 +1,7 @@
+/* UI parts (buttons, fields, cards, tables, menus...) shared by every look. Each
+   look styles them in its own parts.css. Hooks: data-slot on each part, and
+   data-variant / data-size on buttons and badges. Not in a CSS layer, so these
+   rules win over the upstream's utility classes. */
+
+/* Keyboard focus stays visible everywhere */
+html[data-rb-look] [data-slot="button"]:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }

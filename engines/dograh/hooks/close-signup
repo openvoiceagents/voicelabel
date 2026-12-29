@@ -1,0 +1,9 @@
+#!/bin/sh
+# close-signup: turns public signup off. Runs on the host from the install directory.
+# stdin: {} (ignored). Needs $RB_HOME (install directory) and $RB_COMPOSE (compose command).
+set -eu
+cd "$RB_HOME"
+. app/lib.sh
+setenv ENABLE_SIGNUP false
+$RB_COMPOSE up -d --no-deps api >/dev/null
+echo '{"ok": true}'

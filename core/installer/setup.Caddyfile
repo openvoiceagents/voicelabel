@@ -1,0 +1,7 @@
+# Setup mode: everything goes to the wizard.
+{$RB_SITE} {
+	{$RB_TLS}
+	encode gzip
+	reverse_proxy wizard:8080
+	header -Server
+}

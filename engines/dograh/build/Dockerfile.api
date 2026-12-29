@@ -1,0 +1,8 @@
+# Rebranded Dograh API: the pinned upstream image with the codemod's patched
+# source copied over it. Context: the codemod output (.work/dograh-rb).
+ARG UPSTREAM_TAG=1.55.0
+FROM dograhai/dograh-api:${UPSTREAM_TAG}
+COPY --chown=dograh:dograh api /app/api
+COPY LICENSE /licenses/upstream-LICENSE
+COPY rb-licenses/ /licenses/
+ENV RB_BRAND_DIR=/data/brand ENABLE_TELEMETRY=false

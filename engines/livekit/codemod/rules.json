@@ -1,0 +1,28 @@
+{
+  "ui": {
+    "source": "engine",
+    "root": "console",
+    "runtime": "next",
+    "include": ["src/**/*.ts", "src/**/*.tsx"],
+    "exclude": ["src/rb/**", "src/app/rb-assets/**"],
+    "runtime_config": {
+      "authCookie": "rb_session",
+      "accessPath": "/api/access",
+      "ownerPermission": "org.ownership",
+      "backendUrlEnv": "CONSOLE_SELF_URL",
+      "backendUrlDefault": "http://127.0.0.1:3000"
+    },
+    "import_rewrites": {
+      "lucide-react": "@/rb/icons"
+    }
+  },
+  "guard": {
+    "patterns": [
+      { "name": "name", "regex": "LiveKit" },
+      { "name": "site", "regex": "livekit\\.(io|cloud)|cloud\\.livekit" }
+    ],
+    "exclude": [],
+    "css_files": ["src/app/globals.css"],
+    "allow": []
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "livekit",
+  "display_name": "LiveKit",
+  "license": "Apache-2.0",
+  "upstream": {
+    "repo": "https://github.com/livekit/livekit",
+    "pinned_tag": "v1.14.1"
+  },
+  "release": 1,
+  "requirements": {
+    "vcpu": 4,
+    "ram_gb": 8
+  },
+  "install": {
+    "services": "redis livekit sip agent console",
+    "health_service": "console",
+    "domain_restart": "livekit sip console",
+    "login_path": "/login"
+  }
+}

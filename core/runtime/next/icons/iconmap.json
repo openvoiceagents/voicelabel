@@ -1,0 +1,933 @@
+{
+ "ExternalLink": {
+  "glass": "PiArrowSquareOut",
+  "glassActive": "PiArrowSquareOutFill",
+  "material": "MdOutlineOpenInNew",
+  "materialActive": "MdOpenInNew",
+  "swiss": "HiMiniArrowTopRightOnSquare"
+ },
+ "Plus": {
+  "glass": "PiPlus",
+  "glassActive": "PiPlusFill",
+  "material": "MdOutlineAdd",
+  "materialActive": "MdAdd",
+  "swiss": "HiMiniPlus"
+ },
+ "PlusIcon": {
+  "glass": "PiPlus",
+  "glassActive": "PiPlusFill",
+  "material": "MdOutlineAdd",
+  "materialActive": "MdAdd",
+  "swiss": "HiMiniPlus"
+ },
+ "Trash2": {
+  "glass": "PiTrash",
+  "glassActive": "PiTrashFill",
+  "material": "MdOutlineDelete",
+  "materialActive": "MdDelete",
+  "swiss": "HiMiniTrash"
+ },
+ "Trash2Icon": {
+  "glass": "PiTrash",
+  "glassActive": "PiTrashFill",
+  "material": "MdOutlineDelete",
+  "materialActive": "MdDelete",
+  "swiss": "HiMiniTrash"
+ },
+ "Trash": {
+  "glass": "PiTrash",
+  "glassActive": "PiTrashFill",
+  "material": "MdOutlineDelete",
+  "materialActive": "MdDelete",
+  "swiss": "HiMiniTrash"
+ },
+ "X": {
+  "glass": "PiX",
+  "glassActive": "PiXFill",
+  "material": "MdOutlineClose",
+  "materialActive": "MdClose",
+  "swiss": "HiMiniXMark"
+ },
+ "XIcon": {
+  "glass": "PiX",
+  "glassActive": "PiXFill",
+  "material": "MdOutlineClose",
+  "materialActive": "MdClose",
+  "swiss": "HiMiniXMark"
+ },
+ "Pencil": {
+  "glass": "PiPencilSimple",
+  "glassActive": "PiPencilSimpleFill",
+  "material": "MdOutlineEdit",
+  "materialActive": "MdEdit",
+  "swiss": "HiMiniPencil"
+ },
+ "Edit": {
+  "glass": "PiPencilSimple",
+  "glassActive": "PiPencilSimpleFill",
+  "material": "MdOutlineEdit",
+  "materialActive": "MdEdit",
+  "swiss": "HiMiniPencilSquare"
+ },
+ "PenLine": {
+  "glass": "PiPencilLine",
+  "glassActive": "PiPencilLineFill",
+  "material": "MdOutlineEditNote",
+  "materialActive": "MdEditNote",
+  "swiss": "HiMiniPencilSquare"
+ },
+ "Check": {
+  "glass": "PiCheck",
+  "glassActive": "PiCheckFill",
+  "material": "MdOutlineCheck",
+  "materialActive": "MdCheck",
+  "swiss": "HiMiniCheck"
+ },
+ "CheckIcon": {
+  "glass": "PiCheck",
+  "glassActive": "PiCheckFill",
+  "material": "MdOutlineCheck",
+  "materialActive": "MdCheck",
+  "swiss": "HiMiniCheck"
+ },
+ "Copy": {
+  "glass": "PiCopy",
+  "glassActive": "PiCopyFill",
+  "material": "MdOutlineContentCopy",
+  "materialActive": "MdContentCopy",
+  "swiss": "HiMiniDocumentDuplicate"
+ },
+ "Clipboard": {
+  "glass": "PiClipboard",
+  "glassActive": "PiClipboardFill",
+  "material": "MdOutlineContentPaste",
+  "materialActive": "MdContentPaste",
+  "swiss": "HiMiniClipboard"
+ },
+ "RefreshCw": {
+  "glass": "PiArrowsClockwise",
+  "glassActive": "PiArrowsClockwiseFill",
+  "material": "MdOutlineRefresh",
+  "materialActive": "MdRefresh",
+  "swiss": "HiMiniArrowPath"
+ },
+ "RotateCcw": {
+  "glass": "PiArrowCounterClockwise",
+  "glassActive": "PiArrowCounterClockwiseFill",
+  "material": "MdOutlineReplay",
+  "materialActive": "MdReplay",
+  "swiss": "HiMiniArrowUturnLeft"
+ },
+ "RotateCw": {
+  "glass": "PiArrowClockwise",
+  "glassActive": "PiArrowClockwiseFill",
+  "material": "MdOutlineRedo",
+  "materialActive": "MdRedo",
+  "swiss": "HiMiniArrowUturnRight"
+ },
+ "ArrowLeft": {
+  "glass": "PiArrowLeft",
+  "glassActive": "PiArrowLeftFill",
+  "material": "MdOutlineArrowBack",
+  "materialActive": "MdArrowBack",
+  "swiss": "HiMiniArrowLeft"
+ },
+ "ArrowRight": {
+  "glass": "PiArrowRight",
+  "glassActive": "PiArrowRightFill",
+  "material": "MdOutlineArrowForward",
+  "materialActive": "MdArrowForward",
+  "swiss": "HiMiniArrowRight"
+ },
+ "ArrowUp": {
+  "glass": "PiArrowUp",
+  "glassActive": "PiArrowUpFill",
+  "material": "MdOutlineArrowUpward",
+  "materialActive": "MdArrowUpward",
+  "swiss": "HiMiniArrowUp"
+ },
+ "ArrowDown": {
+  "glass": "PiArrowDown",
+  "glassActive": "PiArrowDownFill",
+  "material": "MdOutlineArrowDownward",
+  "materialActive": "MdArrowDownward",
+  "swiss": "HiMiniArrowDown"
+ },
+ "ChevronRight": {
+  "glass": "PiCaretRight",
+  "glassActive": "PiCaretRightFill",
+  "material": "MdOutlineChevronRight",
+  "materialActive": "MdChevronRight",
+  "swiss": "HiMiniChevronRight"
+ },
+ "ChevronRightIcon": {
+  "glass": "PiCaretRight",
+  "glassActive": "PiCaretRightFill",
+  "material": "MdOutlineChevronRight",
+  "materialActive": "MdChevronRight",
+  "swiss": "HiMiniChevronRight"
+ },
+ "ChevronLeft": {
+  "glass": "PiCaretLeft",
+  "glassActive": "PiCaretLeftFill",
+  "material": "MdOutlineChevronLeft",
+  "materialActive": "MdChevronLeft",
+  "swiss": "HiMiniChevronLeft"
+ },
+ "ChevronLeftIcon": {
+  "glass": "PiCaretLeft",
+  "glassActive": "PiCaretLeftFill",
+  "material": "MdOutlineChevronLeft",
+  "materialActive": "MdChevronLeft",
+  "swiss": "HiMiniChevronLeft"
+ },
+ "ChevronDown": {
+  "glass": "PiCaretDown",
+  "glassActive": "PiCaretDownFill",
+  "material": "MdOutlineExpandMore",
+  "materialActive": "MdExpandMore",
+  "swiss": "HiMiniChevronDown"
+ },
+ "ChevronDownIcon": {
+  "glass": "PiCaretDown",
+  "glassActive": "PiCaretDownFill",
+  "material": "MdOutlineExpandMore",
+  "materialActive": "MdExpandMore",
+  "swiss": "HiMiniChevronDown"
+ },
+ "ChevronUpIcon": {
+  "glass": "PiCaretUp",
+  "glassActive": "PiCaretUpFill",
+  "material": "MdOutlineExpandLess",
+  "materialActive": "MdExpandLess",
+  "swiss": "HiMiniChevronUp"
+ },
+ "ChevronsUpDown": {
+  "glass": "PiCaretUpDown",
+  "glassActive": "PiCaretUpDownFill",
+  "material": "MdOutlineUnfoldMore",
+  "materialActive": "MdUnfoldMore",
+  "swiss": "HiMiniChevronUpDown"
+ },
+ "ChevronsLeft": {
+  "glass": "PiCaretDoubleLeft",
+  "glassActive": "PiCaretDoubleLeftFill",
+  "material": "MdOutlineKeyboardDoubleArrowLeft",
+  "materialActive": "MdKeyboardDoubleArrowLeft",
+  "swiss": "HiMiniChevronDoubleLeft"
+ },
+ "ChevronsRight": {
+  "glass": "PiCaretDoubleRight",
+  "glassActive": "PiCaretDoubleRightFill",
+  "material": "MdOutlineKeyboardDoubleArrowRight",
+  "materialActive": "MdKeyboardDoubleArrowRight",
+  "swiss": "HiMiniChevronDoubleRight"
+ },
+ "AlertCircle": {
+  "glass": "PiWarningCircle",
+  "glassActive": "PiWarningCircleFill",
+  "material": "MdOutlineErrorOutline",
+  "materialActive": "MdErrorOutline",
+  "swiss": "HiMiniExclamationCircle"
+ },
+ "AlertTriangle": {
+  "glass": "PiWarning",
+  "glassActive": "PiWarningFill",
+  "material": "MdOutlineWarningAmber",
+  "materialActive": "MdWarningAmber",
+  "swiss": "HiMiniExclamationTriangle"
+ },
+ "Search": {
+  "glass": "PiMagnifyingGlass",
+  "glassActive": "PiMagnifyingGlassFill",
+  "material": "MdOutlineSearch",
+  "materialActive": "MdSearch",
+  "swiss": "HiMiniMagnifyingGlass"
+ },
+ "Play": {
+  "glass": "PiPlay",
+  "glassActive": "PiPlayFill",
+  "material": "MdOutlinePlayArrow",
+  "materialActive": "MdPlayArrow",
+  "swiss": "HiMiniPlay"
+ },
+ "Pause": {
+  "glass": "PiPause",
+  "glassActive": "PiPauseFill",
+  "material": "MdOutlinePause",
+  "materialActive": "MdPause",
+  "swiss": "HiMiniPause"
+ },
+ "Square": {
+  "glass": "PiStop",
+  "glassActive": "PiStopFill",
+  "material": "MdOutlineStop",
+  "materialActive": "MdStop",
+  "swiss": "HiMiniStop"
+ },
+ "Phone": {
+  "glass": "PiPhone",
+  "glassActive": "PiPhoneFill",
+  "material": "MdOutlinePhone",
+  "materialActive": "MdPhone",
+  "swiss": "HiMiniPhone"
+ },
+ "PhoneOff": {
+  "glass": "PiPhoneDisconnect",
+  "glassActive": "PiPhoneDisconnectFill",
+  "material": "MdOutlineCallEnd",
+  "materialActive": "MdCallEnd",
+  "swiss": "HiMiniPhoneXMark"
+ },
+ "PhoneForwarded": {
+  "glass": "PiPhoneOutgoing",
+  "glassActive": "PiPhoneOutgoingFill",
+  "material": "MdOutlinePhoneForwarded",
+  "materialActive": "MdPhoneForwarded",
+  "swiss": "HiMiniPhoneArrowUpRight"
+ },
+ "Mic": {
+  "glass": "PiMicrophone",
+  "glassActive": "PiMicrophoneFill",
+  "material": "MdOutlineMic",
+  "materialActive": "MdMic",
+  "swiss": "HiMiniMicrophone"
+ },
+ "MicOff": {
+  "glass": "PiMicrophoneSlash",
+  "glassActive": "PiMicrophoneSlashFill",
+  "material": "MdOutlineMicOff",
+  "materialActive": "MdMicOff",
+  "swiss": "HiMiniMicrophone"
+ },
+ "Upload": {
+  "glass": "PiUploadSimple",
+  "glassActive": "PiUploadSimpleFill",
+  "material": "MdOutlineUpload",
+  "materialActive": "MdUpload",
+  "swiss": "HiMiniArrowUpTray"
+ },
+ "Download": {
+  "glass": "PiDownloadSimple",
+  "glassActive": "PiDownloadSimpleFill",
+  "material": "MdOutlineDownload",
+  "materialActive": "MdDownload",
+  "swiss": "HiMiniArrowDownTray"
+ },
+ "FileDown": {
+  "glass": "PiFileArrowDown",
+  "glassActive": "PiFileArrowDownFill",
+  "material": "MdOutlineFileDownload",
+  "materialActive": "MdFileDownload",
+  "swiss": "HiMiniDocumentArrowDown"
+ },
+ "Brain": {
+  "glass": "PiBrain",
+  "glassActive": "PiBrainFill",
+  "material": "MdOutlinePsychology",
+  "materialActive": "MdPsychology",
+  "swiss": "HiMiniCpuChip"
+ },
+ "Cpu": {
+  "glass": "PiCpu",
+  "glassActive": "PiCpuFill",
+  "material": "MdOutlineMemory",
+  "materialActive": "MdMemory",
+  "swiss": "HiMiniCpuChip"
+ },
+ "FileText": {
+  "glass": "PiFileText",
+  "glassActive": "PiFileTextFill",
+  "material": "MdOutlineDescription",
+  "materialActive": "MdDescription",
+  "swiss": "HiMiniDocumentText"
+ },
+ "FileDiff": {
+  "glass": "PiFileMagnifyingGlass",
+  "glassActive": "PiFileMagnifyingGlassFill",
+  "material": "MdOutlineDifference",
+  "materialActive": "MdDifference",
+  "swiss": "HiMiniDocumentMagnifyingGlass"
+ },
+ "Sparkles": {
+  "glass": "PiSparkle",
+  "glassActive": "PiSparkleFill",
+  "material": "MdOutlineAutoAwesome",
+  "materialActive": "MdAutoAwesome",
+  "swiss": "HiMiniSparkles"
+ },
+ "Info": {
+  "glass": "PiInfo",
+  "glassActive": "PiInfoFill",
+  "material": "MdOutlineInfo",
+  "materialActive": "MdInfo",
+  "swiss": "HiMiniInformationCircle"
+ },
+ "Settings": {
+  "glass": "PiGear",
+  "glassActive": "PiGearFill",
+  "material": "MdOutlineSettings",
+  "materialActive": "MdSettings",
+  "swiss": "HiMiniCog6Tooth"
+ },
+ "Cog": {
+  "glass": "PiGearSix",
+  "glassActive": "PiGearSixFill",
+  "material": "MdOutlineSettings",
+  "materialActive": "MdSettings",
+  "swiss": "HiMiniCog8Tooth"
+ },
+ "SlidersHorizontal": {
+  "glass": "PiSlidersHorizontal",
+  "glassActive": "PiSlidersHorizontalFill",
+  "material": "MdOutlineTune",
+  "materialActive": "MdTune",
+  "swiss": "HiMiniAdjustmentsHorizontal"
+ },
+ "Bot": {
+  "glass": "PiRobot",
+  "glassActive": "PiRobotFill",
+  "material": "MdOutlineSmartToy",
+  "materialActive": "MdSmartToy",
+  "swiss": "HiMiniCommandLine"
+ },
+ "MessageSquare": {
+  "glass": "PiChatCenteredText",
+  "glassActive": "PiChatCenteredTextFill",
+  "material": "MdOutlineChat",
+  "materialActive": "MdChat",
+  "swiss": "HiMiniChatBubbleLeftRight"
+ },
+ "MessageSquareText": {
+  "glass": "PiChatCenteredText",
+  "glassActive": "PiChatCenteredTextFill",
+  "material": "MdOutlineChat",
+  "materialActive": "MdChat",
+  "swiss": "HiMiniChatBubbleBottomCenterText"
+ },
+ "MessageCircle": {
+  "glass": "PiChatCircle",
+  "glassActive": "PiChatCircleFill",
+  "material": "MdOutlineChatBubble",
+  "materialActive": "MdChatBubble",
+  "swiss": "HiMiniChatBubbleOvalLeft"
+ },
+ "UserRound": {
+  "glass": "PiUserCircle",
+  "glassActive": "PiUserCircleFill",
+  "material": "MdOutlineAccountCircle",
+  "materialActive": "MdAccountCircle",
+  "swiss": "HiMiniUserCircle"
+ },
+ "UserPlus": {
+  "glass": "PiUserPlus",
+  "glassActive": "PiUserPlusFill",
+  "material": "MdOutlinePersonAdd",
+  "materialActive": "MdPersonAdd",
+  "swiss": "HiMiniUserPlus"
+ },
+ "Users": {
+  "glass": "PiUsersThree",
+  "glassActive": "PiUsersThreeFill",
+  "material": "MdOutlineGroup",
+  "materialActive": "MdGroup",
+  "swiss": "HiMiniUserGroup"
+ },
+ "ShieldCheck": {
+  "glass": "PiShieldCheck",
+  "glassActive": "PiShieldCheckFill",
+  "material": "MdOutlineVerifiedUser",
+  "materialActive": "MdVerifiedUser",
+  "swiss": "HiMiniShieldCheck"
+ },
+ "Fingerprint": {
+  "glass": "PiFingerprint",
+  "glassActive": "PiFingerprintFill",
+  "material": "MdOutlineFingerprint",
+  "materialActive": "MdFingerprint",
+  "swiss": "HiMiniFingerPrint"
+ },
+ "Archive": {
+  "glass": "PiArchive",
+  "glassActive": "PiArchiveFill",
+  "material": "MdOutlineArchive",
+  "materialActive": "MdArchive",
+  "swiss": "HiMiniArchiveBox"
+ },
+ "Inbox": {
+  "glass": "PiTray",
+  "glassActive": "PiTrayFill",
+  "material": "MdOutlineInbox",
+  "materialActive": "MdInbox",
+  "swiss": "HiMiniInbox"
+ },
+ "Globe": {
+  "glass": "PiGlobe",
+  "glassActive": "PiGlobeFill",
+  "material": "MdOutlinePublic",
+  "materialActive": "MdPublic",
+  "swiss": "HiMiniGlobeAlt"
+ },
+ "AudioLines": {
+  "glass": "PiWaveform",
+  "glassActive": "PiWaveformFill",
+  "material": "MdOutlineGraphicEq",
+  "materialActive": "MdGraphicEq",
+  "swiss": "HiMiniSignal"
+ },
+ "Headphones": {
+  "glass": "PiHeadphones",
+  "glassActive": "PiHeadphonesFill",
+  "material": "MdOutlineHeadphones",
+  "materialActive": "MdHeadphones",
+  "swiss": "HiMiniSpeakerWave"
+ },
+ "Volume2": {
+  "glass": "PiSpeakerHigh",
+  "glassActive": "PiSpeakerHighFill",
+  "material": "MdOutlineVolumeUp",
+  "materialActive": "MdVolumeUp",
+  "swiss": "HiMiniSpeakerWave"
+ },
+ "Star": {
+  "glass": "PiStar",
+  "glassActive": "PiStarFill",
+  "material": "MdOutlineStarBorder",
+  "materialActive": "MdStarBorder",
+  "swiss": "HiMiniStar"
+ },
+ "Eye": {
+  "glass": "PiEye",
+  "glassActive": "PiEyeFill",
+  "material": "MdOutlineVisibility",
+  "materialActive": "MdVisibility",
+  "swiss": "HiMiniEye"
+ },
+ "EyeOff": {
+  "glass": "PiEyeSlash",
+  "glassActive": "PiEyeSlashFill",
+  "material": "MdOutlineVisibilityOff",
+  "materialActive": "MdVisibilityOff",
+  "swiss": "HiMiniEyeSlash"
+ },
+ "Key": {
+  "glass": "PiKey",
+  "glassActive": "PiKeyFill",
+  "material": "MdOutlineKey",
+  "materialActive": "MdKey",
+  "swiss": "HiMiniKey"
+ },
+ "Calendar": {
+  "glass": "PiCalendar",
+  "glassActive": "PiCalendarFill",
+  "material": "MdOutlineCalendarToday",
+  "materialActive": "MdCalendarToday",
+  "swiss": "HiMiniCalendar"
+ },
+ "CalendarIcon": {
+  "glass": "PiCalendar",
+  "glassActive": "PiCalendarFill",
+  "material": "MdOutlineCalendarToday",
+  "materialActive": "MdCalendarToday",
+  "swiss": "HiMiniCalendar"
+ },
+ "Rocket": {
+  "glass": "PiRocketLaunch",
+  "glassActive": "PiRocketLaunchFill",
+  "material": "MdOutlineRocketLaunch",
+  "materialActive": "MdRocketLaunch",
+  "swiss": "HiMiniRocketLaunch"
+ },
+ "MoreVertical": {
+  "glass": "PiDotsThreeVertical",
+  "glassActive": "PiDotsThreeVerticalFill",
+  "material": "MdOutlineMoreVert",
+  "materialActive": "MdMoreVert",
+  "swiss": "HiMiniEllipsisVertical"
+ },
+ "EllipsisVertical": {
+  "glass": "PiDotsThreeVertical",
+  "glassActive": "PiDotsThreeVerticalFill",
+  "material": "MdOutlineMoreVert",
+  "materialActive": "MdMoreVert",
+  "swiss": "HiMiniEllipsisVertical"
+ },
+ "GitBranch": {
+  "glass": "PiGitBranch",
+  "glassActive": "PiGitBranchFill",
+  "material": "MdOutlineAltRoute",
+  "materialActive": "MdAltRoute",
+  "swiss": "HiMiniArrowsRightLeft"
+ },
+ "Split": {
+  "glass": "PiArrowsSplit",
+  "glassActive": "PiArrowsSplitFill",
+  "material": "MdOutlineCallSplit",
+  "materialActive": "MdCallSplit",
+  "swiss": "HiMiniArrowsPointingOut"
+ },
+ "Save": {
+  "glass": "PiFloppyDisk",
+  "glassActive": "PiFloppyDiskFill",
+  "material": "MdOutlineSave",
+  "materialActive": "MdSave",
+  "swiss": "HiMiniArrowDownOnSquare"
+ },
+ "ArrowUpDown": {
+  "glass": "PiArrowsDownUp",
+  "glassActive": "PiArrowsDownUpFill",
+  "material": "MdOutlineSwapVert",
+  "materialActive": "MdSwapVert",
+  "swiss": "HiMiniArrowsUpDown"
+ },
+ "ArrowLeftRight": {
+  "glass": "PiArrowsLeftRight",
+  "glassActive": "PiArrowsLeftRightFill",
+  "material": "MdOutlineSwapHoriz",
+  "materialActive": "MdSwapHoriz",
+  "swiss": "HiMiniArrowsRightLeft"
+ },
+ "History": {
+  "glass": "PiClockCounterClockwise",
+  "glassActive": "PiClockCounterClockwiseFill",
+  "material": "MdOutlineHistory",
+  "materialActive": "MdHistory",
+  "swiss": "HiMiniClock"
+ },
+ "Clock": {
+  "glass": "PiClock",
+  "glassActive": "PiClockFill",
+  "material": "MdOutlineSchedule",
+  "materialActive": "MdSchedule",
+  "swiss": "HiMiniClock"
+ },
+ "Menu": {
+  "glass": "PiList",
+  "glassActive": "PiListFill",
+  "material": "MdOutlineMenu",
+  "materialActive": "MdMenu",
+  "swiss": "HiMiniBars3"
+ },
+ "Workflow": {
+  "glass": "PiFlowArrow",
+  "glassActive": "PiFlowArrowFill",
+  "material": "MdOutlineAccountTree",
+  "materialActive": "MdAccountTree",
+  "swiss": "HiMiniSquares2X2"
+ },
+ "Megaphone": {
+  "glass": "PiMegaphone",
+  "glassActive": "PiMegaphoneFill",
+  "material": "MdOutlineCampaign",
+  "materialActive": "MdCampaign",
+  "swiss": "HiMiniMegaphone"
+ },
+ "LogOut": {
+  "glass": "PiSignOut",
+  "glassActive": "PiSignOutFill",
+  "material": "MdOutlineLogout",
+  "materialActive": "MdLogout",
+  "swiss": "HiMiniArrowRightOnRectangle"
+ },
+ "Wrench": {
+  "glass": "PiWrench",
+  "glassActive": "PiWrenchFill",
+  "material": "MdOutlineBuild",
+  "materialActive": "MdBuild",
+  "swiss": "HiMiniWrenchScrewdriver"
+ },
+ "Folder": {
+  "glass": "PiFolder",
+  "glassActive": "PiFolderFill",
+  "material": "MdOutlineFolder",
+  "materialActive": "MdFolder",
+  "swiss": "HiMiniFolder"
+ },
+ "FolderOpen": {
+  "glass": "PiFolderOpen",
+  "glassActive": "PiFolderOpenFill",
+  "material": "MdOutlineFolderOpen",
+  "materialActive": "MdFolderOpen",
+  "swiss": "HiMiniFolderOpen"
+ },
+ "FolderPlus": {
+  "glass": "PiFolderPlus",
+  "glassActive": "PiFolderPlusFill",
+  "material": "MdOutlineCreateNewFolder",
+  "materialActive": "MdCreateNewFolder",
+  "swiss": "HiMiniFolderPlus"
+ },
+ "FolderInput": {
+  "glass": "PiFolderSimple",
+  "glassActive": "PiFolderSimpleFill",
+  "material": "MdOutlineDriveFileMove",
+  "materialActive": "MdDriveFileMove",
+  "swiss": "HiMiniFolderArrowDown"
+ },
+ "Calculator": {
+  "glass": "PiCalculator",
+  "glassActive": "PiCalculatorFill",
+  "material": "MdOutlineCalculate",
+  "materialActive": "MdCalculate",
+  "swiss": "HiMiniCalculator"
+ },
+ "Puzzle": {
+  "glass": "PiPuzzlePiece",
+  "glassActive": "PiPuzzlePieceFill",
+  "material": "MdOutlineExtension",
+  "materialActive": "MdExtension",
+  "swiss": "HiMiniPuzzlePiece"
+ },
+ "Code": {
+  "glass": "PiCode",
+  "glassActive": "PiCodeFill",
+  "material": "MdOutlineCode",
+  "materialActive": "MdCode",
+  "swiss": "HiMiniCodeBracket"
+ },
+ "Code2": {
+  "glass": "PiCodeSimple",
+  "glassActive": "PiCodeSimpleFill",
+  "material": "MdOutlineCode",
+  "materialActive": "MdCode",
+  "swiss": "HiMiniCodeBracketSquare"
+ },
+ "FlaskConical": {
+  "glass": "PiFlask",
+  "glassActive": "PiFlaskFill",
+  "material": "MdOutlineScience",
+  "materialActive": "MdScience",
+  "swiss": "HiMiniBeaker"
+ },
+ "BrushCleaning": {
+  "glass": "PiBroom",
+  "glassActive": "PiBroomFill",
+  "material": "MdOutlineCleaningServices",
+  "materialActive": "MdCleaningServices",
+  "swiss": "HiMiniSparkles"
+ },
+ "Maximize2": {
+  "glass": "PiArrowsOut",
+  "glassActive": "PiArrowsOutFill",
+  "material": "MdOutlineOpenInFull",
+  "materialActive": "MdOpenInFull",
+  "swiss": "HiMiniArrowsPointingOut"
+ },
+ "Minus": {
+  "glass": "PiMinus",
+  "glassActive": "PiMinusFill",
+  "material": "MdOutlineRemove",
+  "materialActive": "MdRemove",
+  "swiss": "HiMiniMinus"
+ },
+ "BookA": {
+  "glass": "PiBookOpen",
+  "glassActive": "PiBookOpenFill",
+  "material": "MdOutlineMenuBook",
+  "materialActive": "MdMenuBook",
+  "swiss": "HiMiniBookOpen"
+ },
+ "Variable": {
+  "glass": "PiBracketsCurly",
+  "glassActive": "PiBracketsCurlyFill",
+  "material": "MdOutlineDataObject",
+  "materialActive": "MdDataObject",
+  "swiss": "HiMiniVariable"
+ },
+ "Braces": {
+  "glass": "PiBracketsCurly",
+  "glassActive": "PiBracketsCurlyFill",
+  "material": "MdOutlineDataObject",
+  "materialActive": "MdDataObject",
+  "swiss": "HiMiniCodeBracket"
+ },
+ "Send": {
+  "glass": "PiPaperPlaneTilt",
+  "glassActive": "PiPaperPlaneTiltFill",
+  "material": "MdOutlineSend",
+  "materialActive": "MdSend",
+  "swiss": "HiMiniPaperAirplane"
+ },
+ "CreditCard": {
+  "glass": "PiCreditCard",
+  "glassActive": "PiCreditCardFill",
+  "material": "MdOutlineCreditCard",
+  "materialActive": "MdCreditCard",
+  "swiss": "HiMiniCreditCard"
+ },
+ "Video": {
+  "glass": "PiVideoCamera",
+  "glassActive": "PiVideoCameraFill",
+  "material": "MdOutlineVideocam",
+  "materialActive": "MdVideocam",
+  "swiss": "HiMiniVideoCamera"
+ },
+ "Zap": {
+  "glass": "PiLightning",
+  "glassActive": "PiLightningFill",
+  "material": "MdOutlineBolt",
+  "materialActive": "MdBolt",
+  "swiss": "HiMiniBolt"
+ },
+ "ArrowDownLeft": {
+  "glass": "PiArrowDownLeft",
+  "glassActive": "PiArrowDownLeftFill",
+  "material": "MdOutlineSouthWest",
+  "materialActive": "MdSouthWest",
+  "swiss": "HiMiniArrowDownLeft"
+ },
+ "ArrowUpRight": {
+  "glass": "PiArrowUpRight",
+  "glassActive": "PiArrowUpRightFill",
+  "material": "MdOutlineNorthEast",
+  "materialActive": "MdNorthEast",
+  "swiss": "HiMiniArrowUpRight"
+ },
+ "ArrowUpCircle": {
+  "glass": "PiArrowCircleUp",
+  "glassActive": "PiArrowCircleUpFill",
+  "material": "MdOutlineArrowCircleUp",
+  "materialActive": "MdArrowCircleUp",
+  "swiss": "HiMiniArrowUpCircle"
+ },
+ "Moon": {
+  "glass": "PiMoon",
+  "glassActive": "PiMoonFill",
+  "material": "MdOutlineDarkMode",
+  "materialActive": "MdDarkMode",
+  "swiss": "HiMiniMoon"
+ },
+ "Sun": {
+  "glass": "PiSun",
+  "glassActive": "PiSunFill",
+  "material": "MdOutlineLightMode",
+  "materialActive": "MdLightMode",
+  "swiss": "HiMiniSun"
+ },
+ "CheckSquare": {
+  "glass": "PiCheckSquare",
+  "glassActive": "PiCheckSquareFill",
+  "material": "MdOutlineCheckBox",
+  "materialActive": "MdCheckBox",
+  "swiss": "HiMiniCheckCircle"
+ },
+ "Hash": {
+  "glass": "PiHash",
+  "glassActive": "PiHashFill",
+  "material": "MdOutlineTag",
+  "materialActive": "MdTag",
+  "swiss": "HiMiniHashtag"
+ },
+ "ListFilter": {
+  "glass": "PiFunnel",
+  "glassActive": "PiFunnelFill",
+  "material": "MdOutlineFilterList",
+  "materialActive": "MdFilterList",
+  "swiss": "HiMiniFunnel"
+ },
+ "Radio": {
+  "glass": "PiBroadcast",
+  "glassActive": "PiBroadcastFill",
+  "material": "MdOutlinePodcasts",
+  "materialActive": "MdPodcasts",
+  "swiss": "HiMiniSignal"
+ },
+ "Tag": {
+  "glass": "PiTag",
+  "glassActive": "PiTagFill",
+  "material": "MdOutlineLocalOffer",
+  "materialActive": "MdLocalOffer",
+  "swiss": "HiMiniTag"
+ },
+ "PanelLeftIcon": {
+  "glass": "PiSidebarSimple",
+  "glassActive": "PiSidebarSimpleFill",
+  "material": "MdOutlineMenuOpen",
+  "materialActive": "MdMenuOpen",
+  "swiss": "HiMiniBars3BottomLeft"
+ },
+ "Mail": {
+  "glass": "PiEnvelope",
+  "glassActive": "PiEnvelopeFill",
+  "material": "MdOutlineMailOutline",
+  "materialActive": "MdMailOutline",
+  "swiss": "HiMiniEnvelope"
+ },
+ "CircleDollarSign": {
+  "glass": "PiCurrencyCircleDollar",
+  "glassActive": "PiCurrencyCircleDollarFill",
+  "material": "MdOutlineMonetizationOn",
+  "materialActive": "MdMonetizationOn",
+  "swiss": "HiMiniCurrencyDollar"
+ },
+ "Database": {
+  "glass": "PiDatabase",
+  "glassActive": "PiDatabaseFill",
+  "material": "MdOutlineStorage",
+  "materialActive": "MdStorage",
+  "swiss": "HiMiniCircleStack"
+ },
+ "Home": {
+  "glass": "PiHouse",
+  "glassActive": "PiHouseFill",
+  "material": "MdOutlineHome",
+  "materialActive": "MdHome",
+  "swiss": "HiMiniHome"
+ },
+ "Plug": {
+  "glass": "PiPlugs",
+  "glassActive": "PiPlugsFill",
+  "material": "MdOutlinePower",
+  "materialActive": "MdPower",
+  "swiss": "HiMiniLink"
+ },
+ "TrendingUp": {
+  "glass": "PiTrendUp",
+  "glassActive": "PiTrendUpFill",
+  "material": "MdOutlineTrendingUp",
+  "materialActive": "MdTrendingUp",
+  "swiss": "HiMiniArrowTrendingUp"
+ },
+ "LayoutTemplate": {
+  "glass": "PiLayout",
+  "glassActive": "PiLayoutFill",
+  "material": "MdOutlineDashboard",
+  "materialActive": "MdDashboard",
+  "swiss": "HiMiniRectangleGroup"
+ },
+ "Undo2": {
+  "glass": "PiArrowUUpLeft",
+  "glassActive": "PiArrowUUpLeftFill",
+  "material": "MdOutlineUndo",
+  "materialActive": "MdUndo",
+  "swiss": "HiMiniArrowUturnLeft"
+ },
+ "CheckCircle2": {
+  "glass": "PiCheckCircle",
+  "glassActive": "PiCheckCircleFill",
+  "material": "MdOutlineCheckCircle",
+  "materialActive": "MdCheckCircle",
+  "swiss": "HiMiniCheckCircle"
+ },
+ "Repeat": {
+  "glass": "PiRepeat",
+  "glassActive": "PiRepeatFill",
+  "material": "MdOutlineRepeat",
+  "materialActive": "MdRepeat",
+  "swiss": "HiMiniArrowPath"
+ },
+ "Circle": {
+  "glass": "PiCircle",
+  "glassActive": "PiCircleFill",
+  "material": "MdOutlineCircle",
+  "materialActive": "MdCircle",
+  "swiss": "HiMiniStop"
+ },
+ "CircleIcon": {
+  "glass": "PiCircle",
+  "glassActive": "PiCircleFill",
+  "material": "MdOutlineCircle",
+  "materialActive": "MdCircle",
+  "swiss": "HiMiniStop"
+ }
+}

@@ -1,0 +1,18 @@
+# Platform mode: API, recordings and UI, as the upstream's own proxy routes them.
+{$RB_SITE} {
+	{$RB_TLS}
+	encode gzip
+	request_body /api/v1/* {
+		max_size 100MB
+	}
+	reverse_proxy /api/v1/* api:8000 {
+		flush_interval -1
+		transport http {
+			read_timeout 1h
+			write_timeout 1h
+		}
+	}
+	reverse_proxy /voice-audio/* minio:9000
+	reverse_proxy ui:3010
+	header -Server
+}

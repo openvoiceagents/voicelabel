@@ -1,0 +1,81 @@
+/* =====================================================================
+   GLASS: Apple-style. Hairlines, translucency, gentle depth, segmented controls.
+   ===================================================================== */
+html[data-rb-look="glass"] [data-slot="button"] {
+  border-radius: calc(var(--radius) * 0.83); font-weight: 500; letter-spacing: -0.01em; border: 0;
+  transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+html[data-rb-look="glass"] [data-slot="button"]:active { transform: scale(0.98); }
+html[data-rb-look="glass"] [data-slot="button"][data-variant="default"] {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--primary) 88%, white), var(--primary));
+  color: var(--primary-foreground);
+  box-shadow: 0 0 0 0.5px color-mix(in oklab, var(--primary) 70%, black), inset 0 1px 0 oklch(1 0 0 / 0.22), 0 1px 2px oklch(0 0 0 / 0.14);
+}
+html[data-rb-look="glass"] [data-slot="button"][data-variant="destructive"] {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--destructive) 88%, white), var(--destructive));
+  color: white; box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.2), 0 1px 2px oklch(0 0 0 / 0.14);
+}
+html[data-rb-look="glass"] [data-slot="button"]:is([data-variant="default"], [data-variant="destructive"]):hover { filter: brightness(1.06); }
+html[data-rb-look="glass"] [data-slot="button"][data-variant="outline"] {
+  background: var(--card); color: var(--foreground);
+  -webkit-backdrop-filter: var(--rb-glass-blur); backdrop-filter: var(--rb-glass-blur);
+  box-shadow: 0 0 0 0.5px var(--input), 0 1px 2px oklch(0 0 0 / 0.05);
+}
+html[data-rb-look="glass"] [data-slot="button"][data-variant="outline"]:hover { background: color-mix(in oklab, var(--card) 85%, var(--foreground) 6%); }
+html[data-rb-look="glass"] [data-slot="button"][data-variant="secondary"] { background: var(--secondary); color: var(--foreground); box-shadow: none; }
+html[data-rb-look="glass"] [data-slot="button"][data-variant="ghost"]:hover { background: var(--accent); }
+
+html[data-rb-look="glass"] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]) {
+  border-radius: calc(var(--radius) * 0.83); border: 0;
+  background: color-mix(in oklab, var(--foreground) 4.5%, transparent);
+  box-shadow: inset 0 0 0 0.5px var(--input);
+  transition: box-shadow 0.15s ease, background-color 0.15s ease;
+}
+html[data-rb-look="glass"] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]):focus,
+html[data-rb-look="glass"] [data-slot="select-trigger"][data-state="open"] {
+  background: var(--background);
+  box-shadow: inset 0 0 0 1px var(--primary), 0 0 0 4px color-mix(in oklab, var(--primary) 25%, transparent);
+}
+html[data-rb-look="glass"] [data-slot="checkbox"] { border-radius: calc(var(--radius) * 0.42); }
+
+html[data-rb-look="glass"] [data-slot="card"] {
+  background: var(--card); border: 0; border-radius: calc(var(--radius) * 1.5); box-shadow: var(--rb-shadow-1);
+  -webkit-backdrop-filter: var(--rb-glass-blur); backdrop-filter: var(--rb-glass-blur);
+}
+html[data-rb-look="glass"] [data-slot="card-title"] { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.016em; }
+
+html[data-rb-look="glass"] [data-slot="table-head"] { height: 2.5rem; font-size: 12px; font-weight: 500; color: var(--muted-foreground); }
+html[data-rb-look="glass"] [data-slot="table-row"] { border-color: var(--border); border-bottom-width: 0.5px; }
+html[data-rb-look="glass"] [data-slot="table-body"] [data-slot="table-row"]:hover { background: color-mix(in oklab, var(--primary) 6%, transparent); }
+
+html[data-rb-look="glass"] [data-slot="badge"] { border-radius: calc(var(--radius) * 0.5); font-weight: 500; border: 0; }
+html[data-rb-look="glass"] [data-slot="badge"][data-variant="default"] { background: color-mix(in oklab, var(--primary) 14%, transparent); color: var(--primary); }
+html[data-rb-look="glass"] [data-slot="badge"][data-variant="outline"] { box-shadow: inset 0 0 0 0.5px var(--input); }
+
+/* Segmented control */
+html[data-rb-look="glass"] [data-slot="tabs-list"] { background: color-mix(in oklab, var(--foreground) 6%, transparent); border-radius: calc(var(--radius) * 0.83); padding: 2px; }
+html[data-rb-look="glass"] [data-slot="tabs-trigger"] { border-radius: calc(var(--radius) * 0.67); border: 0; }
+html[data-rb-look="glass"] [data-slot="tabs-trigger"][data-state="active"] {
+  background: var(--background); color: var(--foreground);
+  box-shadow: 0 0 0 0.5px var(--border), 0 1px 3px oklch(0 0 0 / 0.1);
+}
+
+html[data-rb-look="glass"] :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"], [data-slot="sheet-content"]) {
+  background: var(--popover); border: 0; box-shadow: var(--rb-shadow-2);
+  -webkit-backdrop-filter: var(--rb-glass-blur); backdrop-filter: var(--rb-glass-blur);
+}
+html[data-rb-look="glass"] :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) { border-radius: calc(var(--radius) * 1.83); }
+html[data-rb-look="glass"] :is([data-slot="dialog-overlay"], [data-slot="alert-dialog-overlay"], [data-slot="sheet-overlay"]) {
+  background: oklch(0 0 0 / 0.18); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+html[data-rb-look="glass"] :is([data-slot="dialog-title"], [data-slot="alert-dialog-title"]) { font-weight: 600; letter-spacing: -0.02em; }
+
+html[data-rb-look="glass"] :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="select-content"], [data-slot="popover-content"]) {
+  background: var(--popover); border: 0; border-radius: var(--radius); box-shadow: var(--rb-shadow-2);
+  -webkit-backdrop-filter: var(--rb-glass-blur); backdrop-filter: var(--rb-glass-blur);
+}
+html[data-rb-look="glass"] :is([data-slot="dropdown-menu-item"], [data-slot="select-item"], [data-slot="dropdown-menu-sub-trigger"], [data-slot="dropdown-menu-checkbox-item"]) { border-radius: calc(var(--radius) * 0.5); }
+html[data-rb-look="glass"] :is([data-slot="dropdown-menu-item"], [data-slot="select-item"], [data-slot="dropdown-menu-sub-trigger"], [data-slot="dropdown-menu-checkbox-item"])[data-highlighted] {
+  background: var(--primary); color: var(--primary-foreground);
+}
+html[data-rb-look="glass"] [data-slot="dropdown-menu-item"][data-highlighted] svg { color: var(--primary-foreground); }

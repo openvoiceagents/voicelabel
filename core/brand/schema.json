@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Brand",
+  "description": "The brand record every engine applies: brand.json in the brand folder. Images (logo, logo-dark, favicon) and custom.css are files beside it. The setup wizard writes it, Settings > Branding edits it, and every validator in this repo reads this file: keep to type, required, properties, additionalProperties, $ref, enum, pattern, minLength, maxLength, minimum, maximum, maxItems and items. x-error is the message people see.",
+  "type": "object",
+  "required": ["name", "primary_color"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string", "minLength": 1, "maxLength": 60,
+      "description": "Platform name shown in titles, emails and the UI",
+      "x-error": "Enter a platform name, up to 60 characters."
+    },
+    "primary_color": {
+      "$ref": "#/$defs/color",
+      "description": "Brand color: buttons, links, focus rings, the active page",
+      "x-error": "The brand color must look like #4f46e5."
+    },
+    "look": {
+      "type": "string", "pattern": "^[a-z][a-z0-9-]{0,31}$", "default": "glass",
+      "description": "One of the looks in core/runtime/next/looks/: layout, icon family and base tokens",
+      "x-error": "Pick one of the looks."
+    },
+    "tagline": {
+      "type": "string", "maxLength": 120,
+      "description": "Short line on the sign-in page",
+      "x-error": "The tagline is up to 120 characters."
+    },
+    "highlights": {
+      "type": "array", "maxItems": 3,
+      "items": { "type": "string", "minLength": 1, "maxLength": 32 },
+      "description": "Up to three short points shown under the tagline",
+      "x-error": "Up to three highlights, 32 characters each."
+    },
+    "support_email": {
+      "type": "string", "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$", "maxLength": 254,
+      "x-error": "The support email is not valid."
+    },
+    "website_url": { "$ref": "#/$defs/url", "x-error": "The website link must start with http:// or https://." },
+    "docs_url": { "$ref": "#/$defs/url", "description": "Replaces the upstream documentation links", "x-error": "The documentation link must start with http:// or https://." },
+    "terms_url": { "$ref": "#/$defs/url", "x-error": "The terms link must start with http:// or https://." },
+    "privacy_url": { "$ref": "#/$defs/url", "x-error": "The privacy link must start with http:// or https://." },
+    "widget_global": {
+      "type": "string", "pattern": "^[A-Za-z_$][A-Za-z0-9_$]{0,63}$", "default": "VoiceAgentWidget",
+      "description": "Global name of the embeddable widget script",
+      "x-error": "The widget name must be a JavaScript identifier, like AcmeWidget."
+    },
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Owner overrides on top of the look. Anything left out keeps the look's value.",
+      "x-error": "The theme could not be read.",
+      "properties": {
+        "radius": {
+          "type": "number", "minimum": 0, "maximum": 1.5,
+          "description": "Corner radius in rem",
+          "x-error": "Corner radius is between 0 and 1.5."
+        },
+        "density": {
+          "enum": ["compact", "comfortable", "spacious"],
+          "description": "Spacing inside and between parts",
+          "x-error": "Pick compact, comfortable or spacious."
+        },
+        "font": {
+          "enum": ["system", "inter", "roboto", "serif", "mono"],
+          "description": "Typeface; left out, the look's own",
+          "x-error": "Pick one of the listed fonts."
+        },
+        "light": { "$ref": "#/$defs/palette", "description": "Colors in light mode" },
+        "dark": { "$ref": "#/$defs/palette", "description": "Colors in dark mode" }
+      }
+    },
+    "nav": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The owner's navigation: order, names and hidden pages. Pages and groups the lists leave out keep their defaults and come last.",
+      "x-error": "The page settings are not valid.",
+      "properties": {
+        "groups": {
+          "type": "array", "maxItems": 20, "items": { "$ref": "#/$defs/nav_entry" },
+          "description": "Groups in the owner's order",
+          "x-error": "Up to 20 groups."
+        },
+        "pages": {
+          "type": "array", "maxItems": 80, "items": { "$ref": "#/$defs/nav_entry" },
+          "description": "Pages in the owner's order within their group",
+          "x-error": "Up to 80 pages."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "color": {
+      "type": "string", "pattern": "^#[0-9a-fA-F]{6}$",
+      "x-error": "Colors must look like #4f46e5."
+    },
+    "url": {
+      "type": "string", "pattern": "^https?://[^\\s\"'<>]+$", "maxLength": 2000,
+      "x-error": "Links must start with http:// or https://."
+    },
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "x-error": "Theme colors must look like #4f46e5.",
+      "properties": {
+        "background": { "$ref": "#/$defs/color", "description": "Page background" },
+        "foreground": { "$ref": "#/$defs/color", "description": "Main text" },
+        "card": { "$ref": "#/$defs/color", "description": "Cards, dialogs and menus" },
+        "muted": { "$ref": "#/$defs/color", "description": "Quiet surfaces: table headers, tags" },
+        "muted-foreground": { "$ref": "#/$defs/color", "description": "Secondary text" },
+        "accent": { "$ref": "#/$defs/color", "description": "Hover and selected rows" },
+        "border": { "$ref": "#/$defs/color", "description": "Lines and field outlines" },
+        "sidebar": { "$ref": "#/$defs/color", "description": "Navigation background" },
+        "sidebar-foreground": { "$ref": "#/$defs/color", "description": "Navigation text" },
+        "destructive": { "$ref": "#/$defs/color", "description": "Delete and error" }
+      }
+    },
+    "nav_entry": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "x-error": "The page settings are not valid.",
+      "properties": {
+        "id": {
+          "type": "string", "pattern": "^[a-z][a-z0-9-]{0,31}$",
+          "description": "A page or group id from the engine's page list",
+          "x-error": "Each page needs a short id."
+        },
+        "title": {
+          "type": "string", "minLength": 1, "maxLength": 32,
+          "description": "The owner's name for it; left out, the default name is used",
+          "x-error": "Page and group names are 1 to 32 characters."
+        },
+        "hidden": {
+          "type": "boolean",
+          "description": "Left out of the navigation, and opening it goes to Home",
+          "x-error": "Hidden is true or false."
+        }
+      }
+    }
+  }
+}

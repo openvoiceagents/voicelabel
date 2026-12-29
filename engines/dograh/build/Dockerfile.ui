@@ -1,0 +1,34 @@
+# Rebranded Dograh UI. Context: the codemod output (.work/dograh-rb).
+# Upstream's support chat and error-reporting keys are deliberately not set.
+FROM node:22-alpine AS deps
+WORKDIR /app
+RUN apk add --no-cache python3 make g++ libc6-compat
+COPY ui/package*.json ./
+RUN --mount=type=cache,target=/root/.npm npm ci
+
+FROM node:22-alpine AS builder
+WORKDIR /app
+RUN apk add --no-cache libc6-compat
+COPY --from=deps /app/node_modules ./node_modules
+COPY ui/package*.json ui/tsconfig.json ui/next.config.ts ui/components.json ui/postcss.config.mjs ui/sentry.edge.config.ts ui/sentry.server.config.ts ./
+COPY ui/public ./public
+COPY ui/src ./src
+ENV NEXT_PUBLIC_NODE_ENV="oss" \
+    NEXT_TELEMETRY_DISABLED="1" \
+    BACKEND_URL="http://api:8000" \
+    NODE_OPTIONS="--max-old-space-size=4096"
+RUN npm run build && rm -rf /tmp/* /root/.npm .next/cache
+
+FROM node:22-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 RB_BRAND_DIR=/data/brand
+RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs \
+ && mkdir -p /data/brand && chown nextjs:nodejs /data/brand
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+COPY --from=builder --chown=nextjs:nodejs /app/public ./public
+COPY LICENSE /licenses/upstream-LICENSE
+COPY rb-licenses/ /licenses/
+USER nextjs
+EXPOSE 3010
+CMD ["sh", "-c", "PORT=3010 HOSTNAME=0.0.0.0 node server.js"]

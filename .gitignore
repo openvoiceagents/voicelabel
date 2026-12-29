@@ -1,0 +1,18 @@
+# Secrets and local state
+.env
+*.env
+!*.env.example
+
+# Upstream engine checkouts and build output
+.work/
+dist/
+
+# Tooling
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.claude/launch.json
+playwright-report/
+test-results/

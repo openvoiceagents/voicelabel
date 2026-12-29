@@ -1,0 +1,26 @@
+# The console. Context: the codemod output's console folder (.work/livekit-rb/console),
+# with the licenses build.sh puts in rb-licenses/.
+FROM node:22-alpine AS deps
+WORKDIR /app
+COPY package*.json ./
+RUN --mount=type=cache,target=/root/.npm npm ci
+
+FROM node:22-alpine AS builder
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+ENV NEXT_TELEMETRY_DISABLED=1
+RUN rm -rf rb-licenses && npm run build && rm -rf .next/cache /root/.npm /tmp/*
+
+FROM node:22-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 NODE_NO_WARNINGS=1 \
+    RB_BRAND_DIR=/data/brand CONSOLE_DATA_DIR=/data/console PORT=3000 HOSTNAME=0.0.0.0
+RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs \
+ && mkdir -p /data/brand /data/console && chown nextjs:nodejs /data/brand /data/console
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+COPY rb-licenses/ /licenses/
+USER nextjs
+EXPOSE 3000
+CMD ["node", "server.js"]

@@ -1,0 +1,73 @@
+/* =====================================================================
+   SWISS: sharp, ruled, monochrome; the brand color is the single accent.
+   ===================================================================== */
+html[data-rb-look="swiss"] [data-slot="button"] {
+  border-radius: var(--radius); font-weight: 500; letter-spacing: -0.01em; box-shadow: none;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+html[data-rb-look="swiss"] [data-slot="button"][data-variant="default"] { background: var(--primary); color: var(--primary-foreground); border: 1px solid var(--primary); }
+html[data-rb-look="swiss"] [data-slot="button"][data-variant="default"]:hover { background: var(--foreground); border-color: var(--foreground); color: var(--background); }
+html[data-rb-look="swiss"] [data-slot="button"][data-variant="destructive"] { border-radius: var(--radius); }
+html[data-rb-look="swiss"] [data-slot="button"][data-variant="outline"] {
+  background: transparent; color: var(--foreground); border: 1px solid var(--foreground);
+}
+html[data-rb-look="swiss"] [data-slot="button"][data-variant="outline"]:hover { background: var(--foreground); color: var(--background); }
+html[data-rb-look="swiss"] [data-slot="button"][data-variant="secondary"] { background: var(--secondary); border: 1px solid transparent; }
+html[data-rb-look="swiss"] [data-slot="button"][data-variant="secondary"]:hover { border-color: var(--foreground); }
+html[data-rb-look="swiss"] [data-slot="button"][data-variant="ghost"]:hover { background: var(--accent); }
+html[data-rb-look="swiss"] [data-slot="button"][data-variant="link"] { text-decoration: underline; text-underline-offset: 3px; }
+
+html[data-rb-look="swiss"] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]) {
+  border-radius: var(--radius); border: 1px solid var(--input); background: var(--background); box-shadow: none;
+}
+html[data-rb-look="swiss"] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]):focus,
+html[data-rb-look="swiss"] [data-slot="select-trigger"][data-state="open"] {
+  border-color: var(--foreground); box-shadow: 0 0 0 1px var(--foreground);
+}
+html[data-rb-look="swiss"] [data-slot="checkbox"] { border-radius: var(--radius); border-color: var(--foreground); }
+html[data-rb-look="swiss"] [data-slot="switch"] { border-radius: var(--radius); }
+html[data-rb-look="swiss"] [data-slot="switch-thumb"] { border-radius: var(--radius); }
+
+html[data-rb-look="swiss"] [data-slot="card"] { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: none; }
+html[data-rb-look="swiss"] [data-slot="card-header"] { border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+html[data-rb-look="swiss"] [data-slot="card-header"] + [data-slot="card-content"] { padding-top: 1.25rem; }
+html[data-rb-look="swiss"] [data-slot="card-title"] { font-size: 1rem; font-weight: 600; letter-spacing: -0.015em; }
+
+html[data-rb-look="swiss"] [data-slot="table-head"] {
+  height: 2.5rem; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted-foreground);
+}
+html[data-rb-look="swiss"] [data-slot="table-header"] [data-slot="table-row"] { border-bottom: 1px solid var(--foreground); }
+html[data-rb-look="swiss"] [data-slot="table-row"] { border-color: var(--border); }
+html[data-rb-look="swiss"] [data-slot="table-body"] [data-slot="table-row"]:hover { background: var(--accent); }
+
+html[data-rb-look="swiss"] [data-slot="badge"] {
+  border-radius: var(--radius); font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+}
+html[data-rb-look="swiss"] [data-slot="badge"][data-variant="default"] { background: var(--foreground); color: var(--background); border-color: var(--foreground); }
+html[data-rb-look="swiss"] [data-slot="badge"][data-variant="outline"] { border-color: var(--foreground); }
+
+/* Tabs as a ruled strip; the active one is inverted */
+html[data-rb-look="swiss"] [data-slot="tabs-list"] { background: transparent; border: 1px solid var(--foreground); border-radius: var(--radius); padding: 0; gap: 0; }
+html[data-rb-look="swiss"] [data-slot="tabs-trigger"] { border: 0; border-radius: var(--radius); height: 100%; color: var(--foreground); }
+html[data-rb-look="swiss"] [data-slot="tabs-trigger"] + [data-slot="tabs-trigger"] { border-left: 1px solid var(--foreground); }
+html[data-rb-look="swiss"] [data-slot="tabs-trigger"][data-state="active"] { background: var(--foreground); color: var(--background); box-shadow: none; }
+
+html[data-rb-look="swiss"] :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) {
+  border-radius: var(--radius); border: 1px solid var(--foreground); box-shadow: var(--rb-shadow-2); background: var(--popover);
+}
+html[data-rb-look="swiss"] [data-slot="sheet-content"] { border-color: var(--foreground); }
+html[data-rb-look="swiss"] :is([data-slot="dialog-overlay"], [data-slot="alert-dialog-overlay"], [data-slot="sheet-overlay"]) {
+  background: color-mix(in oklab, var(--background) 70%, transparent);
+}
+html[data-rb-look="swiss"] :is([data-slot="dialog-title"], [data-slot="alert-dialog-title"]) { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.025em; }
+
+html[data-rb-look="swiss"] :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="select-content"], [data-slot="popover-content"]) {
+  border-radius: var(--radius); border: 1px solid var(--foreground); box-shadow: var(--rb-shadow-2); background: var(--popover);
+}
+html[data-rb-look="swiss"] :is([data-slot="dropdown-menu-content"], [data-slot="select-content"]) { padding: 0; }
+html[data-rb-look="swiss"] :is([data-slot="dropdown-menu-item"], [data-slot="select-item"], [data-slot="dropdown-menu-sub-trigger"], [data-slot="dropdown-menu-checkbox-item"]) { border-radius: var(--radius); }
+html[data-rb-look="swiss"] :is([data-slot="dropdown-menu-item"], [data-slot="select-item"], [data-slot="dropdown-menu-sub-trigger"], [data-slot="dropdown-menu-checkbox-item"])[data-highlighted] {
+  background: var(--foreground); color: var(--background);
+}
+html[data-rb-look="swiss"] [data-slot="dropdown-menu-item"][data-highlighted] svg { color: var(--background); }
+html[data-rb-look="swiss"] [data-slot="tooltip-content"] { border-radius: var(--radius); }

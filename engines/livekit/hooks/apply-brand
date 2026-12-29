@@ -1,0 +1,7 @@
+#!/bin/sh
+# apply-brand: stores the brand record and its images where the UI reads them.
+# stdin: {"brand": <core/brand/schema.json record>, "assets": {"logo"|"logo_dark"|"favicon": base64}}
+# Runs in the wizard container. The brand volume's layout belongs to the shared brand layer,
+# so the wizard's brand_files.py writes it.
+set -eu
+exec python3 -I "${RB_WIZARD_DIR:-/app}/brand_files.py" apply-brand

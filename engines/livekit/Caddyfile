@@ -1,0 +1,11 @@
+# Platform mode: browsers reach LiveKit's media server at /rtc on the same address as
+# the console; everything else is the console. The agent program's worker API is only
+# for the private network.
+{$RB_SITE} {
+	{$RB_TLS}
+	respond /api/worker/* 404
+	reverse_proxy /rtc* livekit:7880
+	encode gzip
+	reverse_proxy console:3000
+	header -Server
+}

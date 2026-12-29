@@ -1,0 +1,177 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "description": "Branded voice AI platform on one Azure VM. Creates the VM, a fixed public IP and the firewall rules, then runs the one-line installer on first boot. Open the setupLink output a few minutes after the deployment completes."
+  },
+  "parameters": {
+    "engine": {
+      "type": "string",
+      "defaultValue": "dograh",
+      "allowedValues": ["dograh", "livekit"],
+      "metadata": { "description": "Which platform to install. livekit also opens the phone ports (SIP 5060 and call audio on UDP 10000-10100) for a phone carrier." }
+    },
+    "vmSize": {
+      "type": "string",
+      "defaultValue": "Standard_D4s_v5",
+      "allowedValues": ["Standard_D4s_v5", "Standard_D4as_v5", "Standard_B4ms", "Standard_D8s_v5"],
+      "metadata": { "description": "At least 4 vCPU and 8 GB RAM. Standard_D4s_v5 (4 vCPU, 16 GB) suits most platforms." }
+    },
+    "diskSizeGB": {
+      "type": "int",
+      "defaultValue": 40,
+      "minValue": 30,
+      "metadata": { "description": "Disk for the platform, recordings and files." }
+    },
+    "sshFrom": {
+      "type": "string",
+      "defaultValue": "",
+      "metadata": { "description": "Leave empty to keep SSH closed (upgrades can run through the VM's Run command). Or your network in CIDR form, e.g. 203.0.113.7/32." }
+    },
+    "installerUrl": {
+      "type": "string",
+      "defaultValue": "https://raw.githubusercontent.com/openvoiceagents/voicelabel/main/install.sh",
+      "metadata": { "description": "Leave as is unless you install from your own fork." }
+    },
+    "setupToken": {
+      "type": "secureString",
+      "defaultValue": "[replace(newGuid(), '-', '')]",
+      "metadata": { "description": "Leave as is: a random token for the private setup link." }
+    },
+    "adminPassword": {
+      "type": "secureString",
+      "defaultValue": "[concat('Rb', newGuid(), '!')]",
+      "metadata": { "description": "Leave as is: a random password nobody needs. Password login stays closed unless you open SSH." }
+    }
+  },
+  "variables": {
+    "name": "[concat('voice-', uniqueString(resourceGroup().id))]",
+    "location": "[resourceGroup().location]",
+    "rules": [
+      { "name": "http", "protocol": "Tcp", "port": "80" },
+      { "name": "https", "protocol": "Tcp", "port": "443" },
+      { "name": "http3", "protocol": "Udp", "port": "443" },
+      { "name": "turn", "protocol": "*", "port": "3478" },
+      { "name": "turn-tls", "protocol": "*", "port": "5349" },
+      { "name": "call-audio", "protocol": "Udp", "port": "49152-49200" }
+    ],
+    "phoneRules": [
+      { "name": "sip", "protocol": "*", "port": "5060" },
+      { "name": "phone-audio", "protocol": "Udp", "port": "10000-10100" }
+    ],
+    "sshRule": [{ "name": "ssh", "protocol": "Tcp", "port": "22" }],
+    "allRules": "[concat(variables('rules'), if(equals(parameters('engine'), 'livekit'), variables('phoneRules'), createArray()), if(empty(parameters('sshFrom')), createArray(), variables('sshRule')))]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "apiVersion": "2023-09-01",
+      "name": "[variables('name')]",
+      "location": "[variables('location')]",
+      "properties": {
+        "copy": [
+          {
+            "name": "securityRules",
+            "count": "[length(variables('allRules'))]",
+            "input": {
+              "name": "[variables('allRules')[copyIndex('securityRules')].name]",
+              "properties": {
+                "priority": "[add(100, copyIndex('securityRules'))]",
+                "direction": "Inbound",
+                "access": "Allow",
+                "protocol": "[variables('allRules')[copyIndex('securityRules')].protocol]",
+                "sourceAddressPrefix": "[if(equals(variables('allRules')[copyIndex('securityRules')].name, 'ssh'), parameters('sshFrom'), '*')]",
+                "sourcePortRange": "*",
+                "destinationAddressPrefix": "*",
+                "destinationPortRange": "[variables('allRules')[copyIndex('securityRules')].port]"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2023-09-01",
+      "name": "[variables('name')]",
+      "location": "[variables('location')]",
+      "sku": { "name": "Standard" },
+      "properties": { "publicIPAllocationMethod": "Static" }
+    },
+    {
+      "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2023-09-01",
+      "name": "[variables('name')]",
+      "location": "[variables('location')]",
+      "properties": {
+        "addressSpace": { "addressPrefixes": ["10.20.0.0/16"] },
+        "subnets": [{ "name": "default", "properties": { "addressPrefix": "10.20.0.0/24" } }]
+      }
+    },
+    {
+      "type": "Microsoft.Network/networkInterfaces",
+      "apiVersion": "2023-09-01",
+      "name": "[variables('name')]",
+      "location": "[variables('location')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses', variables('name'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('name'))]",
+        "[resourceId('Microsoft.Network/networkSecurityGroups', variables('name'))]"
+      ],
+      "properties": {
+        "networkSecurityGroup": { "id": "[resourceId('Microsoft.Network/networkSecurityGroups', variables('name'))]" },
+        "ipConfigurations": [
+          {
+            "name": "primary",
+            "properties": {
+              "subnet": { "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets', variables('name'), 'default')]" },
+              "publicIPAddress": { "id": "[resourceId('Microsoft.Network/publicIPAddresses', variables('name'))]" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Compute/virtualMachines",
+      "apiVersion": "2024-03-01",
+      "name": "[variables('name')]",
+      "location": "[variables('location')]",
+      "dependsOn": ["[resourceId('Microsoft.Network/networkInterfaces', variables('name'))]"],
+      "properties": {
+        "hardwareProfile": { "vmSize": "[parameters('vmSize')]" },
+        "storageProfile": {
+          "imageReference": {
+            "publisher": "Canonical",
+            "offer": "ubuntu-24_04-lts",
+            "sku": "server",
+            "version": "latest"
+          },
+          "osDisk": {
+            "createOption": "FromImage",
+            "diskSizeGB": "[parameters('diskSizeGB')]",
+            "managedDisk": { "storageAccountType": "Premium_LRS" }
+          }
+        },
+        "osProfile": {
+          "computerName": "voice-platform",
+          "adminUsername": "platform",
+          "adminPassword": "[parameters('adminPassword')]",
+          "customData": "[base64(format('#!/bin/sh\ncurl -fsSL {0} | sh -s -- --yes --engine {3} --setup-token {1} --ip {2}\n', parameters('installerUrl'), parameters('setupToken'), reference(resourceId('Microsoft.Network/publicIPAddresses', variables('name'))).ipAddress, parameters('engine')))]"
+        },
+        "networkProfile": {
+          "networkInterfaces": [{ "id": "[resourceId('Microsoft.Network/networkInterfaces', variables('name'))]" }]
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "setupLink": {
+      "type": "string",
+      "value": "[format('https://{0}.sslip.io/?t={1}', replace(reference(resourceId('Microsoft.Network/publicIPAddresses', variables('name'))).ipAddress, '.', '-'), parameters('setupToken'))]"
+    },
+    "publicIp": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.Network/publicIPAddresses', variables('name'))).ipAddress]"
+    }
+  }
+}

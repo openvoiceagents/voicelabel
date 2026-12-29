@@ -1,0 +1,728 @@
+{
+  "ui": {
+    "root": "ui",
+    "runtime": "next",
+    "name_pattern": "\\bDograh\\b",
+    "include": [
+      "src/**/*.ts",
+      "src/**/*.tsx"
+    ],
+    "exclude": [
+      "src/**/*.test.ts",
+      "src/**/*.test.tsx",
+      "src/**/__tests__/**",
+      "src/client/**",
+      "src/rb/**",
+      "src/app/rb-assets/**"
+    ],
+    "root_layout": "src/app/layout.tsx",
+    "url_rewrites": [
+      {
+        "prefix": "https://docs.dograh.com",
+        "to": "docs",
+        "fallback": "https://docs.dograh.com"
+      },
+      {
+        "prefix": "https://www.dograh.com/privacy-policy",
+        "to": "privacy"
+      },
+      {
+        "prefix": "https://www.dograh.com/terms-of-service",
+        "to": "terms"
+      },
+      {
+        "prefix": "https://api-leads.dograh.com",
+        "to": "none",
+        "why": "lead capture posted to Dograh"
+      }
+    ],
+    "render_nothing": [
+      {
+        "file": "src/components/layout/GitHubStarBadge.tsx",
+        "function": "GitHubStarBadge",
+        "why": "links to Dograh's GitHub"
+      },
+      {
+        "file": "src/components/lead-forms/HireExpertNudge.tsx",
+        "function": "HireExpertNudge",
+        "why": "sends leads to Dograh"
+      },
+      {
+        "file": "src/components/auth/AuthEnterpriseCTA.tsx",
+        "function": "AuthEnterpriseCTA",
+        "why": "Dograh Enterprise lead form"
+      },
+      {
+        "file": "src/components/EventBanner.tsx",
+        "function": "EventBanner",
+        "why": "Dograh Cloud event banner"
+      },
+      {
+        "file": "src/components/workflow-builder/AssistantLauncher.tsx",
+        "function": "AssistantLauncher",
+        "why": "'Ask Dograh' assistant runs on Dograh models"
+      },
+      {
+        "file": "src/components/model-connections/DograhAccountConnect.tsx",
+        "function": "DograhAccountConnect",
+        "why": "Signs the owner up to Dograh's hosted models: sends their email to the vendor"
+      },
+      {
+        "file": "src/components/model-connections/DograhAccountConnect.tsx",
+        "function": "DograhAccountConnectFlow",
+        "why": "Signs the owner up to Dograh's hosted models: sends their email to the vendor"
+      }
+    ],
+    "remove_elements": [
+      {
+        "file": "src/components/layout/AppLayout.tsx",
+        "containing": "join.slack.com",
+        "element": "Button",
+        "why": "Dograh community Slack"
+      },
+      {
+        "file": "src/components/onboarding/ModelSetupModal.tsx",
+        "containing": "model-setup-dograh",
+        "element": "section",
+        "why": "Dograh-hosted models option"
+      },
+      {
+        "file": "src/app/api-keys/page.tsx",
+        "containing": "Dograh Service Keys",
+        "element": "PageSection",
+        "why": "Dograh service keys"
+      }
+    ],
+    "replace_files": {
+      "next.config.ts": "overlay/ui/next.config.ts",
+      "src/components/BrandLogo.tsx": "overlay/ui/src/components/BrandLogo.tsx",
+      "src/components/workflow-builder/BuilderDograhGate.tsx": "overlay/ui/src/components/workflow-builder/BuilderDograhGate.tsx",
+      "src/app/connect/page.tsx": "overlay/ui/src/not-available-page.tsx",
+      "src/app/get-service-key/page.tsx": "overlay/ui/src/not-available-page.tsx",
+      "src/app/billing/page.tsx": "overlay/ui/src/not-available-page.tsx",
+      "src/app/billing/invoices/page.tsx": "overlay/ui/src/not-available-page.tsx",
+      "src/app/superadmin/page.tsx": "overlay/ui/src/not-available-page.tsx",
+      "src/app/superadmin/runs/page.tsx": "overlay/ui/src/not-available-page.tsx",
+      "src/components/auth/AuthShell.tsx": "overlay/ui/src/components/auth/AuthShell.tsx",
+      "src/app/overview/page.tsx": "overlay/ui/src/app/overview/page.tsx",
+      "src/components/ui/button.tsx": "overlay/ui/src/components/ui/button.tsx",
+      "src/components/ui/badge.tsx": "overlay/ui/src/components/ui/badge.tsx",
+      "src/components/ui/card.tsx": "overlay/ui/src/components/ui/card.tsx",
+      "src/components/ui/table.tsx": "overlay/ui/src/components/ui/table.tsx",
+      "src/components/layout/AppSidebar.tsx": "overlay/ui/src/components/layout/AppSidebar.tsx"
+    },
+    "nav_check": {
+      "upstream": "src/components/layout/AppSidebar.tsx",
+      "ours": "overlay/ui/src/components/rb/nav.ts",
+      "skip": {
+        "/billing": "Vendor billing; the page is replaced with a not-available page",
+        "/account-settings": "Opened from the account menu (rb/account.tsx), not the navigation"
+      }
+    },
+    "delete_files": [
+      "public/dograh-logo.png",
+      "public/dograh-logo-inverse.png",
+      "public/dograh-mark.png",
+      "public/brand-imprint-dark.svg",
+      "public/brand-imprint-light.svg",
+      "src/app/favicon.ico",
+      "src/app/billing/page.test.tsx",
+      "src/app/billing/invoices/page.test.tsx",
+      "src/app/connect/page.test.tsx",
+      "src/app/get-service-key/page.test.tsx",
+      "src/app/superadmin/page.test.tsx"
+    ],
+    "token_rewrites": [
+      {
+        "find": "DograhWidget",
+        "expr": "brandWidgetGlobal()",
+        "uses": [
+          "brandWidgetGlobal"
+        ]
+      },
+      {
+        "find": "DograhAgent",
+        "text": "VoiceAgent"
+      },
+      {
+        "find": "dograh-widget.js",
+        "text": "widget.js"
+      },
+      {
+        "find": "data-dograh-context",
+        "text": "data-widget-context"
+      },
+      {
+        "find": "'dograh-widget'",
+        "text": "'vw-widget'"
+      },
+      {
+        "find": "dograh-inline-container",
+        "text": "vw-inline-container"
+      },
+      {
+        "find": "Dograh Enterprise",
+        "text": "the Enterprise edition"
+      },
+      {
+        "find": "Dograh Community",
+        "text": "the Community edition"
+      },
+      {
+        "find": "Build agents on the canvas without Dograh registration. The natural-language agent builder uses Dograh-managed services.",
+        "text": ""
+      },
+      {
+        "find": "Add multiple accounts from any provider, including Dograh.",
+        "text": "Add multiple accounts from any provider."
+      },
+      {
+        "find": "Open source alternative to Vapi. Help us support the project by giving us a star on GitHub.",
+        "text": "Build, test and run voice agents."
+      }
+    ],
+    "text_files": [
+      {
+        "from": "public/embed/dograh-widget.js",
+        "to": "public/embed/vw-widget.src.js",
+        "replace": [
+          [
+            "window.DograhWidget",
+            "window[__RB_WIDGET_GLOBAL__]"
+          ],
+          [
+            "dograh-widget.js",
+            "widget.js"
+          ],
+          [
+            "data-dograh-context",
+            "data-widget-context"
+          ],
+          [
+            "Dograh Widget",
+            "Widget"
+          ],
+          [
+            "'https://api.dograh.com'",
+            "''"
+          ],
+          [
+            "dograh-",
+            "vw-"
+          ]
+        ],
+        "regex": [
+          [
+            "\\bDograh\\b",
+            "voice"
+          ]
+        ],
+        "why": "embed widget: neutral names; the global is injected per brand by /embed/widget.js"
+      }
+    ],
+    "add_files": {
+      "src/components/rb/team": "overlay/ui/src/components/rb/team",
+      "src/app/auth/signup/layout.tsx": "overlay/ui/src/app/auth/signup/layout.tsx",
+      "src/app/embed/widget.js/route.ts": "overlay/ui/src/app/embed/widget.js/route.ts",
+      "src/app/settings/branding/page.tsx": "overlay/ui/src/app/settings/branding/page.tsx",
+      "src/app/settings/design/page.tsx": "overlay/ui/src/app/settings/design/page.tsx",
+      "src/app/settings/pages/page.tsx": "overlay/ui/src/app/settings/pages/page.tsx",
+      "src/components/rb/RbPageHeader.tsx": "overlay/ui/src/components/rb/RbPageHeader.tsx",
+      "src/components/rb/nav.ts": "overlay/ui/src/components/rb/nav.ts",
+      "src/components/rb/host.ts": "overlay/ui/src/components/rb/host.ts",
+      "src/components/rb/account.tsx": "overlay/ui/src/components/rb/account.tsx",
+      "src/rb/upstream.css": "overlay/ui/src/rb/upstream.css"
+    },
+    "replace_code": [
+      {
+        "file": "src/components/workflow-builder/WorkflowBuilder.tsx",
+        "find": "const showDograhGate = needsDograh && !selfHosted;",
+        "replace": "const showDograhGate = true; // white-label: the AI builder needs the vendor's hosted models",
+        "why": "AI agent builder runs only on Dograh models"
+      },
+      {
+        "file": "src/components/model-connections/configuration.ts",
+        "find": "for (const [provider, entry] of Object.entries(catalog.services[role] || {})) {",
+        "replace": "for (const [provider, entry] of Object.entries(catalog.services[role] || {})) {\n            if (provider === \"dograh\") continue; // white-label: vendor-hosted provider",
+        "why": "hide Dograh-hosted provider"
+      },
+      {
+        "file": "src/middleware.ts",
+        "find": "const PUBLIC_PATHS = ['/auth/login',",
+        "replace": "const PUBLIC_PATHS = ['/rb-assets', '/rb-api', '/robots.txt', '/auth/login',",
+        "why": "brand assets on the login page; brand API checks auth itself; robots.txt for search engines"
+      },
+      {
+        "file": "src/app/settings/page.tsx",
+        "find": "    <PageLayout title=\"Platform Settings\" description=\"Manage your platform configuration and integrations.\" width=\"narrow\">\n",
+        "replace": "    <PageLayout title=\"Platform Settings\" description=\"Manage your platform configuration and integrations.\" width=\"narrow\">\n\n      <Card>\n        <CardHeader>\n          <CardTitle>Branding</CardTitle>\n          <CardDescription>\n            Name, logo, color and links shown across the platform.{\" \"}\n            <a href=\"/settings/branding\" className=\"underline\">Edit branding</a>\n          </CardDescription>\n        </CardHeader>\n      </Card>\n",
+        "why": "link to the Branding page"
+      },
+      {
+        "file": "src/app/api/config/latest-version/route.ts",
+        "find": "const GHCR_IMAGES = [\"dograh-hq/dograh-ui\", \"dograh-hq/dograh-api\"] as const;",
+        "replace": "// white-label: images to check for updates come from the installer (none = no update notice).\nconst GHCR_IMAGES: string[] = (process.env.RB_UPDATE_IMAGES || \"\").split(\",\").map((s) => s.trim()).filter(Boolean);",
+        "why": "update check no longer points at Dograh's images"
+      },
+      {
+        "file": "src/instrumentation.ts",
+        "find": "export async function register() {\n",
+        "replace": "export async function register() {\n  // white-label: load the brand on the server before any page module runs.\n  if (process.env.NEXT_RUNTIME === 'nodejs') await import('@/rb/brand.server');\n",
+        "why": "brand available to module-level constants on the server"
+      },
+      {
+        "file": "src/components/layout/AppLayout.tsx",
+        "find": "<SidebarProvider defaultOpen={false}>",
+        "replace": "<SidebarProvider defaultOpen={lookShell().sidebarOpen}>",
+        "why": "Glass starts with the labelled sidebar open",
+        "imports": [
+          "import { lookShell } from \"@/rb/looks\";",
+          "import { RbTopNav } from \"@/rb/shell/RbTopNav\";"
+        ]
+      },
+      {
+        "file": "src/components/layout/AppLayout.tsx",
+        "find": "<div className=\"flex min-h-screen w-full\">\n            <AppSidebar />",
+        "replace": "<div className={lookShell().nav === \"top\" ? \"flex min-h-screen w-full flex-col\" : \"flex min-h-screen w-full\"}>\n            <RbPageGuard />\n            {lookShell().nav === \"top\" ? <RbTopNav /> : lookShell().nav === \"rail\" ? <><RbRail /><div className=\"md:hidden\"><AppSidebar /></div></> : <AppSidebar />}",
+        "why": "Swiss: navigation across the top, Material: the rail; every look sends pages the owner hid to Home",
+        "imports": [
+          "import { RbRail } from \"@/rb/shell/RbRail\";",
+          "import { RbPageGuard } from \"@/rb/shell/RbPageGuard\";"
+        ]
+      },
+      {
+        "file": "src/components/layout/AppLayout.tsx",
+        "find": "{!isWorkflowEditor && <AppHeader />}",
+        "replace": "{!isWorkflowEditor && lookShell().nav !== \"top\" && <AppHeader />}",
+        "why": "top nav replaces the mobile header"
+      },
+      {
+        "file": "src/components/layout/AppLayout.tsx",
+        "find": "\"sticky top-[var(--event-banner-h,0px)] z-50 flex items-center",
+        "replace": "\"sticky top-[var(--event-banner-h,0px)] z-50 flex md:hidden items-center",
+        "why": "header only holds the mobile menu button now"
+      },
+      {
+        "file": "src/app/layout.tsx",
+        "find": "<html lang=\"en\" className=\"dark\" suppressHydrationWarning>",
+        "replace": "<html lang=\"en\" className={`${lookShell().defaultDark ? \"dark \" : \"\"}${rbFontVars}`} data-rb-look={brandLook()} suppressHydrationWarning>",
+        "why": "look and its default theme",
+        "imports": [
+          "import { brandLook } from \"@/rb/brand\";",
+          "import { lookShell, themeBootScript } from \"@/rb/looks\";",
+          "import { rbFontVars } from \"@/rb/fonts\";",
+          "import \"@/rb/looks.css\";",
+          "import \"@/rb/elements.css\";",
+          "import \"@/rb/upstream.css\";"
+        ]
+      },
+      {
+        "file": "src/app/layout.tsx",
+        "find": "            __html: `\n              (function() {\n                try {\n                  var theme = localStorage.getItem('theme');\n                  if (theme === 'light') {\n                    document.documentElement.classList.remove('dark');\n                  } else {\n                    document.documentElement.classList.add('dark');\n                  }\n                } catch (e) {\n                  document.documentElement.classList.add('dark');\n                }\n              })();\n            `,",
+        "replace": "            __html: themeBootScript(),",
+        "why": "default light or dark per look"
+      },
+      {
+        "file": "src/app/layout.tsx",
+        "find": "<ThemeProvider attribute=\"class\" defaultTheme=\"dark\"",
+        "replace": "<ThemeProvider attribute=\"class\" defaultTheme={lookShell().defaultDark ? \"dark\" : \"light\"}",
+        "why": "default theme per look"
+      },
+      {
+        "file": "src/app/api/auth/oss/route.ts",
+        "find": "  // Return the auth info as JSON\n  return NextResponse.json({",
+        "replace": "  // A cookie left from another install, a changed secret or a deleted user is\n  // rejected by the API. Ask it once here, so the browser goes to sign-in instead\n  // of showing pages whose every call fails with \"Invalid or expired token\".\n  try {\n    const check = await fetch(`${process.env.BACKEND_URL || 'http://localhost:8000'}/api/v1/auth/me`, {\n      headers: { Authorization: `Bearer ${token}` },\n      cache: 'no-store',\n    });\n    if (check.status === 401) {\n      const res = NextResponse.json({ error: 'Session expired' }, { status: 401 });\n      res.cookies.delete(OSS_TOKEN_COOKIE);\n      res.cookies.delete(OSS_USER_COOKIE);\n      return res;\n    }\n  } catch {\n    // API unreachable: keep the session; pages show their own errors.\n  }\n\n  // Return the auth info as JSON\n  return NextResponse.json({",
+        "why": "Stale sign-in cookie from another install kept the app half signed in"
+      },
+      {
+        "file": "src/app/page.tsx",
+        "find": "redirect('/workflow');",
+        "replace": "redirect('/overview');",
+        "why": "Land signed-in owners on the branded home instead of the raw agent list"
+      },
+      {
+        "file": "src/app/workflow/page.tsx",
+        "find": "                <div className=\"flex justify-between items-center mb-6\">\n                    <h1 className=\"text-2xl font-bold\">Your Agents</h1>\n                    <div className=\"flex gap-2\">\n                        <UploadWorkflowButton />\n                        <CreateFolderButton />\n                        <CreateWorkflowButton />\n                    </div>\n                </div>",
+        "replace": "                <RbPageHeader title=\"Agents\" crumb=\"agents\" description=\"Every voice agent on your platform, grouped in folders.\">\n                    <UploadWorkflowButton />\n                    <CreateFolderButton />\n                    <CreateWorkflowButton />\n                </RbPageHeader>",
+        "imports": [
+          "import { RbPageHeader } from '@/components/rb/RbPageHeader';"
+        ],
+        "why": "Per-look page header"
+      },
+      {
+        "file": "src/app/workflow/page.tsx",
+        "find": "<h2 className=\"text-xl font-semibold mb-4\">Active Agents</h2>",
+        "replace": "<h2 className=\"sr-only\">Active agents</h2>",
+        "why": "The page title already says Agents"
+      },
+      {
+        "file": "src/app/workflow/page.tsx",
+        "find": "No active workflows found. Create your first workflow to get started.",
+        "replace": "No agents yet. Create your first agent to get started.",
+        "why": "Plain wording"
+      },
+      {
+        "file": "src/components/workflow/WorkflowTable.tsx",
+        "find": "        <Card className=\"overflow-hidden\">",
+        "replace": "        <Card className=\"rb-agent-table overflow-hidden\">",
+        "why": "Hook for per-look table styling"
+      },
+      {
+        "file": "src/components/workflow/WorkflowTable.tsx",
+        "find": "<TableHead className=\"font-semibold\">Agent Name</TableHead>",
+        "replace": "<TableHead className=\"font-semibold\">Name</TableHead>",
+        "why": "Plain wording"
+      },
+      {
+        "file": "src/components/workflow/WorkflowTable.tsx",
+        "find": "<TableHead className=\"font-semibold\">Created At</TableHead>",
+        "replace": "<TableHead className=\"font-semibold\">Created</TableHead>",
+        "why": "Plain wording"
+      },
+      {
+        "file": "src/components/workflow/WorkflowTable.tsx",
+        "find": "<TableHead className=\"font-semibold text-center\">Total Runs</TableHead>",
+        "replace": "<TableHead className=\"font-semibold text-center\">Calls</TableHead>",
+        "why": "Owners think in calls"
+      },
+      {
+        "file": "src/components/workflow/WorkflowTable.tsx",
+        "find": "inline-flex items-center justify-center min-w-[2rem] px-2 py-1 text-sm font-semibold bg-muted rounded-full",
+        "replace": "rb-calls inline-flex items-center justify-center min-w-[2rem] px-2 py-1 text-sm font-semibold bg-primary/10 text-primary rounded-full",
+        "why": "Brand color on the call count"
+      },
+      {
+        "file": "src/app/workflow/[workflowId]/components/WorkflowEditorHeader.tsx",
+        "find": "<div className=\"flex items-center justify-between w-full h-14 px-4 bg-[#1a1a1a] border-b border-[#2a2a2a]\">",
+        "replace": "<div className=\"rb-editor-header flex items-center justify-between w-full h-14 px-4 bg-[#1a1a1a] border-b border-[#2a2a2a]\">",
+        "why": "Hook for per-look editor header"
+      },
+      {
+        "file": "src/app/workflow/[workflowId]/components/WorkflowEditorHeader.tsx",
+        "find": "<h1 className=\"text-base font-medium text-white whitespace-nowrap truncate max-w-[14rem] md:max-w-md\">",
+        "replace": "<h1 className=\"rb-editor-title text-base font-medium text-white whitespace-nowrap truncate max-w-[14rem] md:max-w-md\">",
+        "why": "Hook for per-look agent name"
+      },
+      {
+        "file": "src/app/workflow/[workflowId]/components/WorkflowEditorHeader.tsx",
+        "find": "className=\"bg-teal-600 hover:bg-teal-700 text-white px-4\"",
+        "replace": "className=\"bg-primary hover:bg-primary/90 text-primary-foreground px-4\"",
+        "why": "Save button in the brand color, not the upstream's teal"
+      },
+      {
+        "file": "src/components/model-connections/ModelConfigurationsManager.tsx",
+        "find": "in Realtime, Dograh, or BYOK mode.",
+        "replace": "in Realtime or BYOK mode.",
+        "why": "Vendor-hosted model mode is not available in this build"
+      },
+      {
+        "file": "src/components/layout/AppLayout.tsx",
+        "find": "<main className=\"app-surface flex-1\">",
+        "replace": "{lookShell().nav === \"rail\" && !isWorkflowEditor && <RbSubNav className=\"hidden md:block\" />}\n              <main className=\"app-surface flex-1\">",
+        "imports": [
+          "import { RbSubNav } from \"@/rb/shell/RbSubNav\";"
+        ],
+        "why": "Material: pages of the current group as tabs above the content"
+      },
+      {
+        "file": "src/app/telephony-configurations/page.tsx",
+        "find": "title=\"Telephony configurations\"",
+        "replace": "title=\"Phone numbers\"",
+        "why": "Page title matches the new navigation name"
+      },
+      {
+        "file": "src/app/files/page.tsx",
+        "find": "title=\"Knowledge Base Files\"",
+        "replace": "title=\"Knowledge\"",
+        "why": "Page title matches the new navigation name"
+      },
+      {
+        "file": "src/app/usage/page.tsx",
+        "find": "title=\"Agent Runs\"",
+        "replace": "title=\"Call log\"",
+        "why": "Page title matches the new navigation name"
+      },
+      {
+        "file": "src/app/api-keys/page.tsx",
+        "find": "title=\"Developer Portal\"",
+        "replace": "title=\"API keys\"",
+        "why": "Page title matches the new navigation name"
+      },
+      {
+        "file": "src/app/workspace/page.tsx",
+        "find": "title=\"Workspace\"",
+        "replace": "title=\"Team\"",
+        "why": "Page title matches the new navigation name"
+      },
+      {
+        "file": "src/app/workspace/page.tsx",
+        "find": "import { changeMemberRole, CreateWorkspaceDialog, EnterpriseNotice, InvitationsSection, MemberRoleSelect } from \"@/ee\";",
+        "replace": "import { CreateWorkspaceDialog, EnterpriseNotice } from \"@/ee\";\nimport { changeMemberRole } from \"@/components/rb/team/members\";\nimport { AddMemberSection } from \"@/rb/screens/team/AddMemberSection\";\nimport { MemberRoleSelect } from \"@/rb/screens/team/MemberRoleSelect\";",
+        "why": "members are added and their roles changed through our own routes (routes/rb_members.py), not the paid edition"
+      },
+      {
+        "file": "src/app/workspace/page.tsx",
+        "find": "    const invitationsEnabled = hasFeature(Feature.MEMBER_INVITES);\n",
+        "replace": "",
+        "why": "adding members does not depend on the paid invitations feature"
+      },
+      {
+        "file": "src/app/workspace/page.tsx",
+        "find": "const canAssignRoles = canManageMembers && hasFeature(Feature.ROLE_ASSIGNMENT);",
+        "replace": "const canAssignRoles = canManageMembers;",
+        "why": "anyone who manages members may change roles they are allowed to give"
+      },
+      {
+        "file": "src/app/workspace/page.tsx",
+        "find": "actions={canManageMembers && invitationsEnabled && (",
+        "replace": "actions={canManageMembers && (",
+        "why": "the Add member button shows for whoever manages members"
+      },
+      {
+        "file": "src/app/workspace/page.tsx",
+        "find": "<UserPlus aria-hidden />Invite members</a>",
+        "replace": "<UserPlus aria-hidden />Add member</a>",
+        "why": "members are added directly, not invited"
+      },
+      {
+        "file": "src/app/workspace/page.tsx",
+        "find": "{invitationsEnabled || access.deployment_mode === \"oss\" ? (\n                        <InvitationsSection roles={roles} />\n                    ) : (\n                        <PageSection title=\"Invitations\">\n                            <p className=\"text-sm text-muted-foreground\">Invitations are unavailable on this deployment. Contact your administrator.</p>\n                        </PageSection>\n                    )}",
+        "replace": "<AddMemberSection roles={roles} onAdded={loadMembers} />",
+        "why": "our Add member form instead of the paid-edition notice"
+      },
+      {
+        "file": "src/app/workspace/page.tsx",
+        "find": "{canManageMembers && !hasFeature(Feature.ROLE_ASSIGNMENT) && members && members.length > 1 && (\n                        <EnterpriseNotice>\n                            Changing a member&apos;s role is part of Dograh Enterprise. The roles below\n                            stay in effect.\n                        </EnterpriseNotice>\n                    )}",
+        "replace": "",
+        "why": "roles can be changed, so the paid-edition notice is wrong"
+      },
+      {
+        "file": "src/app/workspace/page.tsx",
+        "find": "(canAddWorkspace || access.deployment_mode === \"oss\") &&",
+        "replace": "canAddWorkspace &&",
+        "why": "no paid-edition upsell for extra workspaces"
+      }
+    ],
+    "remove_array_items": [
+      {
+        "file": "src/components/model-connections/ConfigurationFields.tsx",
+        "containing": "Dograh runs the transcriber, LLM and voice for you.",
+        "why": "Dograh-managed model mode"
+      }
+    ],
+    "runtime_config": {
+      "authCookie": "dograh_auth_token",
+      "accessPath": "/api/v1/user/access",
+      "ownerPermission": "org.ownership",
+      "backendUrlEnv": "BACKEND_URL",
+      "backendUrlDefault": "http://api:8000"
+    },
+    "import_rewrites": {
+      "lucide-react": "@/rb/icons"
+    }
+  },
+  "guard": {
+    "patterns": [
+      {
+        "name": "name",
+        "regex": "Dograh"
+      },
+      {
+        "name": "site",
+        "regex": "dograh\\.(com|ai)|dograh-hq|dograh-community"
+      }
+    ],
+    "exclude": [
+      "src/**/*.test.ts",
+      "src/**/*.test.tsx",
+      "src/**/__tests__/**",
+      "src/client/**"
+    ],
+    "css_files": [
+      "src/app/globals.css"
+    ],
+    "allow": [
+      {
+        "contains": "docs.dograh.com",
+        "why": "docs links fall back to upstream docs until the owner sets docs_url"
+      },
+      {
+        "file": "src/context/DograhAccountContext.tsx",
+        "contains": "must be used within",
+        "why": "developer error message, never shown in the UI"
+      },
+      {
+        "file": "src/config/event-banner.config.ts",
+        "why": "event banner removed (EventBanner renders nothing)"
+      },
+      {
+        "file": "public/logos/cartesia-lockup.svg",
+        "contains": "Dograh wordmark",
+        "why": "SVG comment, not rendered"
+      },
+      {
+        "file": "src/app/globals.css",
+        "contains": "dograh.com footer",
+        "why": "CSS comment, not rendered"
+      },
+      {
+        "file": "src/components/model-connections/ConnectionEditor.tsx",
+        "contains": "app.dograh.com",
+        "why": "only shown for the Dograh provider, which this build hides"
+      },
+      {
+        "file": "api:",
+        "contains": "X-Dograh-Error-Code",
+        "why": "internal header between UI and API, never displayed"
+      },
+      {
+        "file": "api:routes/main.py",
+        "contains": "X-Dograh-Devops-Secret",
+        "why": "internal ops header, never displayed"
+      },
+      {
+        "file": "api:services/pipecat/realtime/gemini_live_vertex.py",
+        "why": "internal assertion message"
+      },
+      {
+        "file": "api:db/model_connection_client.py",
+        "why": "name of the vendor-hosted connection, never created in this build"
+      },
+      {
+        "file": "api:services/configuration/registry.py",
+        "contains": "Dograh",
+        "why": "vendor-hosted provider, hidden in the UI"
+      },
+      {
+        "file": "api:services/organization_bootstrap.py",
+        "why": "vendor-managed bootstrap, skipped in this build"
+      },
+      {
+        "file": "api:services/dograh_account_connect.py",
+        "why": "vendor account connect, unreachable in this build"
+      },
+      {
+        "file": "api:services/auth/depends.py",
+        "contains": "app.dograh.com",
+        "why": "vendor service-key endpoint, unreachable in this build"
+      },
+      {
+        "file": "api:services/quota_service.py",
+        "contains": "app.dograh.com",
+        "why": "vendor credits message, only for vendor-hosted models"
+      },
+      {
+        "file": "api:services/telephony/providers/dial/__init__.py",
+        "why": "sent to Dial when requesting self-hosted access; describes the upstream platform truthfully"
+      },
+      {
+        "file": "api:services/workflow/builder_runtime/",
+        "why": "AI agent builder, disabled in this build"
+      }
+    ]
+  },
+  "api": {
+    "root": "api",
+    "add_files": {
+      "routes/rb_members.py": "overlay/api/routes/rb_members.py"
+    },
+    "replace_code": [
+      {
+        "file": "routes/main.py",
+        "find": "router.include_router(workspace_router)\n",
+        "replace": "router.include_router(workspace_router)\nrouter.include_router(rb_members_router)\n",
+        "why": "adding members and changing roles, which the open-source build leaves to its paid edition"
+      },
+      {
+        "file": "routes/main.py",
+        "find": "from api.routes.workspace import router as workspace_router\n",
+        "replace": "from api.routes.workspace import router as workspace_router\nfrom api.routes.rb_members import router as rb_members_router\n",
+        "why": "imports the member routes registered below"
+      }
+    ],
+    "upstream_name": "Dograh",
+    "name_pattern": "\\bDograh\\b",
+    "exclude_dirs": [
+      "tests",
+      "alembic"
+    ],
+    "skip_regex": [
+      "^X-Dograh-",
+      "^Dograh$",
+      "^Default Dograh Model Service Key$",
+      "^Self-hosted Dograh$",
+      "^Expected Dograh",
+      "^Voice agents built on Dograh"
+    ],
+    "token_rewrites": [
+      {
+        "find": "dograh-widget.js",
+        "text": "widget.js"
+      },
+      {
+        "find": "data-dograh-context",
+        "text": "data-widget-context"
+      },
+      {
+        "find": "'dograh-widget'",
+        "text": "'vw-widget'"
+      },
+      {
+        "find": "dograh-inline-container",
+        "text": "vw-inline-container"
+      },
+      {
+        "find": "Dograh Enterprise",
+        "text": "the Enterprise edition"
+      },
+      {
+        "find": "Dograh Community",
+        "text": "the Community edition"
+      },
+      {
+        "find": "X-Dograh-Delivery-Id",
+        "text": "X-Delivery-Id"
+      },
+      {
+        "find": "X-Dograh-Workflow-Run-Id",
+        "text": "X-Workflow-Run-Id"
+      },
+      {
+        "find": "X-Dograh-Delivery-Attempt",
+        "text": "X-Delivery-Attempt"
+      }
+    ],
+    "literal_replacements": [
+      {
+        "file": "constants.py",
+        "assign": "MPS_API_URL",
+        "from": "https://services.dograh.com",
+        "to": "http://vendor-services.invalid",
+        "why": "hosted services unreachable by default"
+      },
+      {
+        "file": "constants.py",
+        "assign": "ENABLE_TELEMETRY",
+        "from": "true",
+        "to": "false",
+        "why": "telemetry off by default",
+        "first_only": true
+      },
+      {
+        "file": "app.py",
+        "from": "https://api.dograh.com",
+        "to": "/",
+        "why": "OpenAPI server list"
+      }
+    ],
+    "function_prelude": [
+      {
+        "file": "services/organization_bootstrap.py",
+        "function": "ensure_organization_bootstrapped",
+        "code": "if _rb_vendor_off():\n    return True  # white-label: no vendor-managed model key or SIP",
+        "why": "no Dograh-managed key or SIP minted on signup"
+      }
+    ],
+    "docs_prefix": "https://docs.dograh.com"
+  }
+}

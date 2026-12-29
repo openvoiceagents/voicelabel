@@ -1,0 +1,55 @@
+#!/bin/sh
+# prepare: engine settings the installer cannot know. Runs on the host after core
+# has written RB_HOST, RB_PUBLIC_IP and the other RB_* values to .env; runs again
+# when the platform moves to a new domain. Must be safe to repeat.
+# Needs $RB_HOME. stdin: ignored. stdout: {"ok": true}
+set -eu
+. "$RB_HOME/app/lib.sh"
+
+# Secrets (first install only).
+keep POSTGRES_PASSWORD "$(rand 40)"
+keep REDIS_PASSWORD "$(rand 40)"
+keep MINIO_ROOT_USER "media$(rand 8)"
+keep MINIO_ROOT_PASSWORD "$(rand 40)"
+keep OSS_JWT_SECRET "$(rand 64)"
+keep TELEPHONY_WS_TOKEN_SECRET "$(rand 64)"
+keep TURN_SECRET "$(rand 48)"
+keep ENABLE_SIGNUP true  # the wizard creates the admin, then close-signup turns it off
+setenv RB_INTERNAL_API_URL "http://api:8000"
+
+# TURN server for calls. On clouds with 1:1 NAT (AWS, GCP, Azure) the public IP is
+# not on any interface, so coturn needs "public/private".
+PUBLIC_IP="$(getenv RB_PUBLIC_IP)"
+EXTERNAL="$PUBLIC_IP"
+PRIVATE_IP="$(local_ip)"
+if [ -n "$PRIVATE_IP" ] && [ "$PRIVATE_IP" != "$PUBLIC_IP" ] && ! ip -4 addr 2>/dev/null | grep -q "inet $PUBLIC_IP/"; then
+  EXTERNAL="$PUBLIC_IP/$PRIVATE_IP"
+fi
+mkdir -p "$RB_HOME/coturn"
+CONF="$RB_HOME/coturn/turnserver.conf"
+NEW="$CONF.new"
+umask 077
+cat > "$NEW" <<EOF
+listening-port=3478
+tls-listening-port=5349
+min-port=49152
+max-port=49200
+external-ip=$EXTERNAL
+realm=$(getenv RB_HOST)
+use-auth-secret
+static-auth-secret=$(getenv TURN_SECRET)
+fingerprint
+no-cli
+no-multicast-peers
+log-file=stdout
+EOF
+if cmp -s "$NEW" "$CONF"; then
+  rm -f "$NEW"
+else
+  # The coturn image runs as user nobody (65534); the file holds the TURN secret.
+  chown 65534 "$NEW" 2>/dev/null || chmod 644 "$NEW"
+  mv "$NEW" "$CONF"
+  # Apply to a running TURN server (no-op on first install, before it starts).
+  (cd "$RB_HOME" && docker compose restart coturn >/dev/null 2>&1) || true
+fi
+echo '{"ok": true}'

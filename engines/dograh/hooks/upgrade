@@ -1,0 +1,8 @@
+#!/bin/sh
+# upgrade: moves a running install to new images. Runs on the host from the install directory.
+# stdin: {"from": "<tag>", "to": "<tag>"}. The API image runs its own database
+# migrations on start, so restarting on the new images is the whole upgrade.
+set -eu
+cd "$RB_HOME"
+$RB_COMPOSE up -d --remove-orphans >/dev/null
+echo '{"ok": true}'

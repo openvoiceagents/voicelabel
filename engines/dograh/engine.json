@@ -1,0 +1,20 @@
+{
+  "id": "dograh",
+  "display_name": "Dograh",
+  "license": "BSD-2-Clause",
+  "upstream": {
+    "repo": "https://github.com/dograh-hq/dograh",
+    "pinned_tag": "dograh-v1.55.0"
+  },
+  "release": 4,
+  "requirements": {
+    "vcpu": 4,
+    "ram_gb": 8
+  },
+  "install": {
+    "services": "postgres redis minio api ui coturn",
+    "health_service": "api",
+    "domain_restart": "api ui coturn",
+    "login_path": "/auth/login"
+  }
+}

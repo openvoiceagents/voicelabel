@@ -1,0 +1,17 @@
+{
+  "allow": [
+    { "rule": "raw-html", "path": "core/runtime/next/src/rb/RbHead.tsx", "match": "brandCss(", "why": "brandCss writes only hex colors checked by a pattern and values picked from fixed lists (theme.ts); no brand text reaches the style element" },
+    { "rule": "raw-html", "path": "core/runtime/next/src/rb/icons.tsx", "match": "__html: inner", "why": "inner is SVG markup generated at build time from icons/iconmap.json (glyphs.ts), never from a request or the brand record" },
+    { "rule": "raw-html", "path": "engines/livekit/console/src/app/layout.tsx", "match": "themeBootScript()", "why": "a fixed script whose only variable is the look's defaultDark boolean from look.json; it picks light or dark before React runs" },
+    { "rule": "pipe-to-shell", "path": "install.sh", "match": "main/install.sh | sudo sh", "why": "usage comment: the documented one-line install over HTTPS from this repository" },
+    { "rule": "pipe-to-shell", "path": "install.sh", "match": "<install-url> | sudo sh", "why": "the message telling people to re-run the documented install as root" },
+    { "rule": "pipe-to-shell", "path": "install.sh", "match": "get.docker.com | sh", "why": "Docker's own documented installer over HTTPS, used only when Docker is missing on the server" },
+    { "rule": "pipe-to-shell", "path": "deploy/aws/deploy.sh", "match": "deploy/aws/deploy.sh | sh", "why": "usage comment: the documented one line for the cloud's browser terminal" },
+    { "rule": "pipe-to-shell", "path": "deploy/azure/deploy.sh", "match": "deploy/azure/deploy.sh | sh", "why": "usage comment: the documented one line for the cloud's browser terminal" },
+    { "rule": "pipe-to-shell", "path": "deploy/gcp/deploy.sh", "match": "deploy/gcp/deploy.sh | sh", "why": "usage comment: the documented one line for the cloud's browser terminal" },
+    { "rule": "pipe-to-shell", "path": "deploy/gcp/deploy.sh", "match": "$INSTALLER_URL | sh", "why": "runs this repository's install.sh over HTTPS on the new VM, as the AWS and Azure templates do" },
+    { "rule": "open-route", "path": "engines/livekit/console/src/app/api/auth/login/route.ts", "why": "sign-in itself: checks the password with scrypt and the same delay for unknown emails" },
+    { "rule": "open-route", "path": "engines/livekit/console/src/app/api/auth/logout/route.ts", "why": "sign-out ends only the session whose token the caller sends; it reveals and changes nothing else" },
+    { "rule": "open-route", "path": "engines/livekit/console/src/app/api/setup/admin/route.ts", "why": "the wizard's one-time admin setup: checks CONSOLE_SETUP_TOKEN in constant time" }
+  ]
+}
