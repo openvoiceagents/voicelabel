@@ -6,7 +6,7 @@
     "repo": "https://github.com/dograh-hq/dograh",
     "pinned_tag": "dograh-v1.55.0"
   },
-  "release": 4,
+  "release": 5,
   "requirements": {
     "vcpu": 4,
     "ram_gb": 8

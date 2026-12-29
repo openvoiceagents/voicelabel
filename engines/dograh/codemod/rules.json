@@ -501,6 +501,54 @@
         "find": "(canAddWorkspace || access.deployment_mode === \"oss\") &&",
         "replace": "canAddWorkspace &&",
         "why": "no paid-edition upsell for extra workspaces"
+      },
+      {
+        "file": "src/components/onboarding/useModelSetup.tsx",
+        "find": "if (!needsSetup || (source === 'call' && dismissed)) return true;",
+        "replace": "if (!needsSetup || source === 'call') return true; // white-label: calls run on the owner's own keys, never a vendor account",
+        "why": "there is no Dograh account to connect, so the call prompt could never be satisfied; the server still checks the models when a call starts"
+      },
+      {
+        "file": "src/components/model-connections/ProviderConnectionPage.tsx",
+        "find": "const { catalog, connections, loading, error, reload } = useModelConnections();",
+        "replace": "const { catalog, connections, defaultUuid, loading, error, reload } = useModelConnections();",
+        "why": "knows whether models are set up yet, to send a first key on to the Models page"
+      },
+      {
+        "file": "src/components/model-connections/ProviderConnectionPage.tsx",
+        "find": "                        toast.success(\"Provider connection saved\");\n                        if (!connectionUuid) router.replace(`/provider-connections/${uuid}`);",
+        "replace": "                        if (!connectionUuid && !defaultUuid) {\n                            // white-label: a key alone runs nothing; the next step is choosing models that use it\n                            toast.success(\"Key saved. Next, choose the models that use it.\");\n                            router.push(\"/model-configurations/new\");\n                            return;\n                        }\n                        toast.success(\"Provider connection saved\");\n                        if (!connectionUuid) router.replace(`/provider-connections/${uuid}`);",
+        "why": "people saved a key and stopped there; calls then failed with 'API key is missing' because no models were chosen"
+      },
+      {
+        "file": "src/components/model-connections/ModelConfigurationPage.tsx",
+        "find": "const { catalog, connections, configurations, loading, error, reload, addConnection } = useModelConnections();",
+        "replace": "const { catalog, connections, configurations, defaultUuid, loading, error, reload, addConnection } = useModelConnections();",
+        "why": "knows whether an organization default exists yet"
+      },
+      {
+        "file": "src/components/model-connections/ModelConfigurationPage.tsx",
+        "find": "import { useOrgConfig } from \"@/context/OrgConfigContext\";",
+        "replace": "import { setDefaultModelConfiguration } from \"@/client/sdk.gen\";\nimport { useOrgConfig } from \"@/context/OrgConfigContext\";",
+        "why": "makes the first configuration the organization default"
+      },
+      {
+        "file": "src/components/model-connections/ModelConfigurationPage.tsx",
+        "find": "                        await reload();\n                        await refreshConfig();\n                        toast.success(\"Model configuration saved\");",
+        "replace": "                        // white-label: calls use only the organization default, so the first configuration becomes it\n                        const madeDefault = !defaultUuid && !(await setDefaultModelConfiguration({ body: { model_configuration_uuid: uuid } })).error;\n                        await reload();\n                        await refreshConfig();\n                        toast.success(madeDefault ? \"Saved and set as your organization default. Calls use it now.\" : \"Model configuration saved\");",
+        "why": "a saved configuration that is not the default is never used, which left calls failing with 'API key is missing'"
+      },
+      {
+        "file": "src/app/workflow/[workflowId]/run/[runId]/components/ApiKeyErrorDialog.tsx",
+        "find": "                                {isServiceKeyOrgMismatch && (",
+        "replace": "                                {!isQuotaError && !isServiceKeyOrgMismatch && (\n                                    <p className=\"text-muted-foreground\">\n                                        On the Models page, choose a language model, speech-to-text and text-to-speech, and make that configuration your organization default.\n                                    </p>\n                                )}\n                                {isServiceKeyOrgMismatch && (",
+        "why": "'API key is missing' did not say that models must be chosen and made the default"
+      },
+      {
+        "file": "src/app/workflow/[workflowId]/run/[runId]/components/ApiKeyErrorDialog.tsx",
+        "find": ": \"Go to Model Configurations\";",
+        "replace": ": \"Go to Models\";",
+        "why": "the page is called Models in the menu"
       }
     ],
     "remove_array_items": [
