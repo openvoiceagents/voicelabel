@@ -1,0 +1,9 @@
+README.md
+  ai_agent 11-21,23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "dfc1e023afcf2c71de113d041d928fa7cb137fe1",
+  "prompts": {}
+}
