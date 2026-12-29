@@ -1,0 +1,25 @@
+llms.txt
+  ai_agent 10
+cli/README.md
+  ai_agent 7,10-12,20-23,27
+cli/test/test_cli.py
+  ai_agent 12,60-69
+cli/voicelabel/cli.py
+  ai_agent 137,157,186,263,270-271,283,286,289,303,315,341,344,357,365
+deploy/README.md
+  ai_agent 12
+cli/voicelabel/__init__.py
+  ai_agent 3
+README.md
+  ai_agent 61,67,165
+cli/voicelabel/clouds.py
+  ai_agent 10,18-20,22,30-33,114,122,127,131,142,197,200,203,206
+docs/faq.md
+  ai_agent 152,154
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "345016e003abae79e9d92d59921b3c0cb3c73257",
+  "prompts": {}
+}
