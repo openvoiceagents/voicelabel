@@ -1,0 +1,21 @@
+.github/workflows/publish-cli.yml
+  ai_agent 20-21,30-31,40,52
+.github/workflows/build.yml
+  ai_agent 28-29,33,49,67-68,72,104,145
+.github/workflows/watch-upstream.yml
+  ai_agent 24,39-40,44
+README.md
+  ai_agent 42-71,77-126,128,130,132,148
+deploy/README.md
+  ai_agent 12-13,16
+llms.txt
+  ai_agent 10
+docs/faq.md
+  ai_agent 152-155
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "a8372e99022bfef4fffafd2e3513b3d60712f303",
+  "prompts": {}
+}
