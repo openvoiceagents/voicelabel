@@ -198,7 +198,8 @@ def _arrow_menu(options: Sequence[Tuple[str, str, str]], pos: int) -> str:
 def text(question: str, default: str = "", check: Optional[Callable[[str], str]] = None, ask: Callable[[str], str] = input) -> str:
     """A typed answer; check returns an error message, or '' when the answer is fine."""
     while True:
-        answer = ask(f"{bold(question)} {dim(f'[{default}]') if default else ''}: ").strip() or default
+        hint = f" {dim(f'[{default}]')}" if default else ""
+        answer = ask(f"{bold(question)}{hint}: ").strip() or default
         problem = check(answer) if check else ""
         if not problem:
             return answer
