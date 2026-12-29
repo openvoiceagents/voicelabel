@@ -1,16 +1,16 @@
-# Voicelabel: white-label voice AI platform, self-hosted
+# Voicelabel: white-label open-source voice AI platforms
 
-**Launch your own voice AI agent platform under your own brand, on your own server, with one command.**
+**Rebrand open-source voice AI platforms as your own product, on your own server, with one command.**
 
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![CI](https://github.com/openvoiceagents/voicelabel/actions/workflows/build.yml/badge.svg)](https://github.com/openvoiceagents/voicelabel/actions/workflows/build.yml)
 ![Self-hosted](https://img.shields.io/badge/self--hosted-yes-teal)
 
-![Voicelabel: your own branded voice AI platform, on your own server](.github/social-preview.png)
+![Voicelabel: make open-source voice AI your own product](.github/social-preview.png)
 
 ## The problem
 
-Great open-source voice AI exists: [Dograh](engines/dograh/), [LiveKit](engines/livekit/) and more. But turning one into **your own product** takes weeks of engineering:
+Great open-source voice AI platforms exist. But turning one into **your own product** takes weeks of engineering:
 
 - forking it and replacing the vendor's name, logo and colors on every screen, email and widget;
 - removing its telemetry and hosted services;
@@ -26,7 +26,7 @@ Voicelabel does that work for you, and keeps doing it on every upstream release.
 
 - **Your brand everywhere:** name, logo, colors, favicon, emails and the web widget.
 - **One command, no code:** a setup page asks for your brand and admin account. No YAML, no rebuilds.
-- **Always up to date:** every week we check Dograh and LiveKit for new releases and rebrand them. You upgrade by running the install line again.
+- **Always up to date:** every week we check each supported platform for new releases and rebrand them. You upgrade by running the install line again.
 - **Your server, your data:** calls, recordings and keys stay on your machine. No calls home to any vendor.
 - **Three looks:** Glass, Material and Swiss, each with light and dark mode. Change them any time in Settings.
 - **Private by default:** no public sign-up. You add your team in Settings > Team.
@@ -63,8 +63,7 @@ Commands and options: [deploy/](deploy/). Picking a server: [docs/hosting.md](do
 |---|---|---|
 | [Dograh](engines/dograh/) | Visual voice agent builder, calls, recordings, web widget | Working |
 | [LiveKit](engines/livekit/) | Our own console plus an agent program on LiveKit's media server, with phone (SIP) support | Working; first cloud and phone carrier tests in progress |
-
-More engines can plug in: [docs/adding-an-engine.md](docs/adding-an-engine.md).
+| More | Any open-source voice AI platform can plug in | [Add one](docs/adding-an-engine.md), or [ask for one](https://github.com/openvoiceagents/voicelabel/issues) |
 
 ## FAQ
 
@@ -76,7 +75,7 @@ More engines can plug in: [docs/adding-an-engine.md](docs/adding-an-engine.md).
 
 **Can I change the branding later?** Yes, in Settings > Branding, Pages and Design. Changes show at once, with no rebuild.
 
-**How do I get upstream updates?** Every Monday a check looks for new Dograh and LiveKit releases and applies the rebrand to them. If it passes, it opens a pull request; once merged, CI builds new images. Run the install line again to upgrade: it keeps your data and branding.
+**How do I get upstream updates?** Every Monday a check looks for new releases of each supported platform and applies the rebrand to them. If it passes, it opens a pull request; once merged, CI builds new images. Run the install line again to upgrade: it keeps your data and branding.
 
 ## Change the look
 
