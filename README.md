@@ -39,23 +39,97 @@ Voicelabel does that work for you, and keeps doing it on every upstream release.
 
 ## Install
 
-On any Ubuntu 22.04 or 24.04 server with 4 vCPU and 8 GB RAM:
+Pick where it should run and open that option. Every option ends with a private setup link where you enter your name, logo, colors and admin account. Dograh is installed unless you choose LiveKit.
+
+<details>
+<summary><b>Guided setup</b> with <code>pip install voicelabel</code>: menus, for AWS, Azure or Google Cloud</summary>
+
+<br>
+
+Open your cloud's browser terminal ([AWS CloudShell](https://console.aws.amazon.com/cloudshell/home), [Azure Cloud Shell](https://shell.azure.com), [Google Cloud Shell](https://shell.cloud.google.com/?show=terminal)) and run:
+
+```bash
+pip install voicelabel && voicelabel
+```
+
+It asks where, which platform and how big, checks your sign-in and picks a free name before creating anything, shows what it will create, then prints your setup link. Later:
+
+```bash
+voicelabel status    # the setup link again, and whether the platform answers
+voicelabel delete    # remove the server and everything created with it
+```
+
+[voicelabel on PyPI](https://pypi.org/project/voicelabel/)
+
+</details>
+
+<details>
+<summary><b>Your own Ubuntu server</b>: any VPS or on-premises machine</summary>
+
+<br>
+
+On Ubuntu 22.04 or 24.04 with at least 4 vCPU, 8 GB RAM and a public IPv4:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/openvoiceagents/voicelabel/main/install.sh | sudo sh
 ```
 
-The setup link appears in about a minute. For LiveKit, add `-s -- --engine livekit` after `sudo sh`.
+For LiveKit:
 
-**On a cloud,** paste one line into the cloud's own browser terminal. It creates the server, IP and firewall for you:
+```bash
+curl -fsSL https://raw.githubusercontent.com/openvoiceagents/voicelabel/main/install.sh | sudo sh -s -- --engine livekit
+```
 
-| Cloud | Where to paste |
-|---|---|
-| AWS | [CloudShell](https://console.aws.amazon.com/cloudshell/home) |
-| Azure | [Cloud Shell](https://shell.azure.com), or the Deploy to Azure button |
-| Google Cloud | [Open in Cloud Shell](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2Fopenvoiceagents%2Fvoicelabel&cloudshell_tutorial=deploy%2Fgcp%2Ftutorial.md&show=terminal) |
+The setup link appears in about a minute. Choosing a provider: [docs/hosting.md](docs/hosting.md).
 
-Commands and options: [deploy/](deploy/). Picking a server: [docs/hosting.md](docs/hosting.md).
+</details>
+
+<details>
+<summary><b>AWS</b>: one line in CloudShell, no S3 bucket</summary>
+
+<br>
+
+Open [CloudShell](https://console.aws.amazon.com/cloudshell/home) (the <code>&gt;_</code> icon in the AWS console's top bar) and run:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/openvoiceagents/voicelabel/main/deploy/aws/deploy.sh | sh
+```
+
+It creates the server, a fixed IP and the firewall rules, and prints the setup link in about 7 minutes. Options go after `sh -s --`, for example `--region ap-south-1 --engine livekit`.
+
+</details>
+
+<details>
+<summary><b>Azure</b>: one line in Cloud Shell, or the Deploy button</summary>
+
+<br>
+
+Open [Azure Cloud Shell](https://shell.azure.com) in Bash and run:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/openvoiceagents/voicelabel/main/deploy/azure/deploy.sh | sh
+```
+
+Or use the **Deploy to Azure** button in [deploy/](deploy/README.md). Options: `--location`, `--size`, `--engine livekit`.
+
+</details>
+
+<details>
+<summary><b>Google Cloud</b>: one line in Cloud Shell</summary>
+
+<br>
+
+[Open in Cloud Shell](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2Fopenvoiceagents%2Fvoicelabel&cloudshell_tutorial=deploy%2Fgcp%2Ftutorial.md&show=terminal) for a guided walkthrough, or run in any Cloud Shell:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/openvoiceagents/voicelabel/main/deploy/gcp/deploy.sh | sh
+```
+
+Options: `--zone`, `--project`, `--machine`, `--engine livekit`.
+
+</details>
+
+All commands and options: [deploy/](deploy/). Upgrading: run the same line again; data and branding stay.
 
 ## Supported platforms
 
@@ -71,7 +145,7 @@ Commands and options: [deploy/](deploy/). Picking a server: [docs/hosting.md](do
 
 **How do I white-label LiveKit?** Add `-s -- --engine livekit` to the install line. You get a branded console on LiveKit's media server, SIP and Agents, with your own provider keys and no LiveKit Cloud. [More](docs/faq.md#how-do-i-white-label-livekit)
 
-**How do I deploy my voice AI platform on AWS?** Open CloudShell in the AWS console, paste the AWS line from the table above, and open the link it prints about 7 minutes later. No S3 bucket needed. [More](docs/faq.md#how-do-i-deploy-my-voice-ai-platform-on-aws)
+**How do I deploy my voice AI platform on AWS?** Open CloudShell in the AWS console, run the AWS line from Install above (or `pip install voicelabel && voicelabel`), and open the link it prints about 7 minutes later. No S3 bucket needed. [More](docs/faq.md#how-do-i-deploy-my-voice-ai-platform-on-aws)
 
 **Is it a hosted service?** No. Everything runs on a server you control. Voicelabel hosts nothing and takes no cut.
 
