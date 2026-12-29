@@ -67,15 +67,23 @@ Commands and options: [deploy/](deploy/). Picking a server: [docs/hosting.md](do
 
 ## FAQ
 
-**Who is this for?** Agencies, resellers and companies that want to offer voice AI agents under their own brand, or keep them in house.
+**How do I remove Dograh branding?** Run the install line above and fill in the setup page. Dograh's name, logos, telemetry and hosted service calls are already gone from the images; your name, logo and colors go in their place. [More](docs/faq.md#how-do-i-remove-dograh-branding-and-white-label-dograh)
+
+**How do I white-label LiveKit?** Add `-s -- --engine livekit` to the install line. You get a branded console on LiveKit's media server, SIP and Agents, with your own provider keys and no LiveKit Cloud. [More](docs/faq.md#how-do-i-white-label-livekit)
+
+**How do I deploy my voice AI platform on AWS?** Open CloudShell in the AWS console, paste the AWS line from the table above, and open the link it prints about 7 minutes later. No S3 bucket needed. [More](docs/faq.md#how-do-i-deploy-my-voice-ai-platform-on-aws)
 
 **Is it a hosted service?** No. Everything runs on a server you control. Voicelabel hosts nothing and takes no cut.
 
-**How does it compare to hosted voice AI platforms?** It is an open-source, self-hosted, white-label alternative: you pay only for your server and the speech and language services you choose.
+**How does it compare to Vapi, Retell AI or Bland AI?** Those are hosted and usually charge per minute. This is open source and self-hosted: you own the server, data and brand, and pay your AI providers directly.
 
-**Can I change the branding later?** Yes, in Settings > Branding, Pages and Design. Changes show at once, with no rebuild.
+**Can my agents take real phone calls?** Yes: Twilio, Telnyx, Plivo, Exotel, Cloudonix or your own PBX with Dograh; any SIP trunk with LiveKit.
 
-**How do I get upstream updates?** Every Monday a check looks for new releases of each supported platform and applies the rebrand to them. If it passes, it opens a pull request; once merged, CI builds new images. Run the install line again to upgrade: it keeps your data and branding.
+**Can I resell it?** Yes. Apache-2.0, and the platforms' licenses allow commercial use; keep the license notices that ship in the images.
+
+**How do I get upstream updates?** Every week a check applies the rebrand to each platform's new release. Run the install line again to upgrade; data and branding stay.
+
+**More questions:** costs, data residency, custom domains, security, team members and troubleshooting are answered in the [full FAQ](docs/faq.md).
 
 ## Change the look
 
