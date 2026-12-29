@@ -92,7 +92,7 @@ Pick Glass (Apple-style), Material (Material 3) or Swiss (International Typograp
 | `deploy/` | Cloud setups (AWS, Azure, Google Cloud) |
 | `docs/` | Hosting and adding an engine |
 
-`npm test` runs the unit tests and security checks. `npm run test:ui` runs the browser tests against a test install. Working with an AI coding agent: read [AGENTS.md](AGENTS.md) first.
+`npm test` runs the unit tests and security checks. `npm run test:ui` runs the browser tests against a test install. How to contribute, from fork to pull request: [CONTRIBUTING.md](CONTRIBUTING.md). Working with an AI coding agent: read [AGENTS.md](AGENTS.md) first.
 
 ## License
 
