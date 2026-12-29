@@ -167,9 +167,9 @@ upstream tag ──► codemod ──► guard ──► image build ──► i
 | `core/security/` | `scan.mjs`: secrets and key files (ed25519 keys flagged), risky code (raw HTML, eval, shell strings, TLS off, piping downloads to a shell), console API routes that check no access. Exceptions go in `allow.json`, each with a `why` | its header comment |
 | `engines/<id>/` | One upstream: `engine.json`, `compose.yaml`, `Caddyfile`, `codemod/` (rules and overlay files), `hooks/`, `build/` | `docs/adding-an-engine.md`, `engines/<id>/README.md` |
 | `engines/livekit/console/`, `agent/` | LiveKit has no open-source dashboard, so the UI is our own Next.js console (`"ui": {"source": "engine"}`). `agent/` is the Python program that answers calls; it reads each agent's settings and keys from the console's `/api/worker/` routes with `AGENT_TOKEN` | `engines/livekit/README.md` |
-| `deploy/` | AWS, Azure and Google Cloud: create a VM and call `install.sh`, nothing else | `deploy/README.md` |
+| `deploy/` | AWS, Azure and Google Cloud: create a VM and call `install.sh`, nothing else. Each `deploy.sh` waits until the platform answers before printing the link; with `RB_PROGRESS` set it prints `@step` and `@result` lines that the `voicelabel` package draws | `deploy/README.md` |
 | `cli/` | The `voicelabel` PyPI package: a guided terminal setup (menus, checks, live steps, saved link, delete) that runs the `deploy/` scripts. Standard library only, Python 3.9+. Published by `publish-cli.yml` on a `cli-v*` tag | `cli/README.md` |
-| `docs/` | `hosting.md`, `adding-an-engine.md` | |
+| `docs/` | `faq.md` (questions people search for; each answer under its own heading), `hosting.md`, `adding-an-engine.md`, `media/` (the README's install GIFs: re-record them when the CLI, a deploy script, the installer's output or the setup page changes what people see) | |
 | `.github/workflows/` | `build.yml` (tests, rebrand, build, install, smoke test, publish), `watch-upstream.yml` (weekly upstream check) | `.github/workflows/README.md` |
 | `.work/` | Upstream checkouts and build output. Not committed. | |
 
@@ -254,7 +254,12 @@ codemod and guard report. Never skip a reported problem.
 safe: keep existing secrets (`keep`), write files atomically.
 
 **Cloud templates.** `deploy/<cloud>/` only creates a VM, opens ports and runs
-`install.sh`. No platform logic there.
+`install.sh`. No platform logic there. Print progress with `step` and the outcome with
+`finish`, so the `voicelabel` package keeps drawing it; `cli/test/` runs the AWS script
+against a fake `aws`.
+
+**Release the voicelabel package.** Raise `__version__` in `cli/voicelabel/__init__.py`,
+then push a matching `cli-v<version>` tag (with the maintainer's go-ahead).
 
 ## 7. Tests
 

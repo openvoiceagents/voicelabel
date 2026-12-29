@@ -50,13 +50,6 @@ finish() {
   echo "To use your own domain, point its A record at $2 and enter it in the setup wizard."
   echo "To remove everything later: $3"
 }
-ready() {
-  if wait_ready "${1%%\?*}"; then
-    printf '\nYour platform is ready. Open this private link to set it up:\n\n    %s\n\n' "$1"
-  else
-    printf '\nThe server is up but the platform is slow to start. Try this link in a few minutes:\n\n    %s\n\n' "$1"
-  fi
-}
 while [ $# -gt 0 ]; do
   case "$1" in
     --engine) ENGINE="$2"; shift 2 ;;

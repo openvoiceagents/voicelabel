@@ -39,7 +39,7 @@ Voicelabel does that work for you, and keeps doing it on every upstream release.
 
 ## Install
 
-There are **five ways** to install. **Pick one; you need only one.** They all end the same way: a private setup link where you enter your name, logo, colors and admin account.
+Five ways to install. Choose the one that fits you:
 
 | If you... | Use |
 |---|---|
@@ -47,10 +47,12 @@ There are **five ways** to install. **Pick one; you need only one.** They all en
 | already have an Ubuntu server | **Option 2** |
 | want one line to paste in your cloud, no menus | **Option 3** (AWS), **4** (Azure) or **5** (Google Cloud) |
 
-Click an option to open it. Dograh is installed unless you choose LiveKit.
+Each one ends with a private setup link where you enter your name, logo, colors and admin account. Dograh is installed unless you choose LiveKit.
 
 <details>
 <summary><b>Option 1: Guided setup on any cloud</b> (easiest, with menus)</summary>
+
+<img src="docs/media/install-guided.gif" alt="The guided setup in AWS CloudShell: three menu answers, a summary, live steps, then the private setup link" width="760">
 
 1. Open your cloud's browser terminal: [AWS CloudShell](https://console.aws.amazon.com/cloudshell/home), [Azure Cloud Shell](https://shell.azure.com) or [Google Cloud Shell](https://shell.cloud.google.com/?show=terminal).
 2. Run:
@@ -69,6 +71,8 @@ Afterwards, only if you need them: `voicelabel status` shows the link again, `vo
 <details>
 <summary><b>Option 2: Your own Ubuntu server</b> (any VPS or on-premises machine)</summary>
 
+<img src="docs/media/install-server.gif" alt="The installer on an Ubuntu server: checks, configuration, then the private setup link" width="760">
+
 Needs Ubuntu 22.04 or 24.04, at least 4 vCPU and 8 GB RAM, and a public IPv4. Help choosing one: [docs/hosting.md](docs/hosting.md).
 
 1. Sign in to the server over SSH.
@@ -86,6 +90,8 @@ Needs Ubuntu 22.04 or 24.04, at least 4 vCPU and 8 GB RAM, and a public IPv4. He
 <details>
 <summary><b>Option 3: AWS</b> (one line in CloudShell)</summary>
 
+<img src="docs/media/install-aws.gif" alt="The AWS line in CloudShell: server, IP and firewall, install, then the private setup link" width="760">
+
 1. Sign in to the AWS console and open CloudShell: the <code>&gt;_</code> icon in the top bar, or [this link](https://console.aws.amazon.com/cloudshell/home).
 2. Run:
 
@@ -100,6 +106,8 @@ Needs Ubuntu 22.04 or 24.04, at least 4 vCPU and 8 GB RAM, and a public IPv4. He
 
 <details>
 <summary><b>Option 4: Azure</b> (one line in Cloud Shell, or a button)</summary>
+
+<img src="docs/media/install-azure.gif" alt="The Azure line in Cloud Shell: resource group, server, install, then the private setup link" width="760">
 
 1. Open [Azure Cloud Shell](https://shell.azure.com) and choose Bash.
 2. Run:
@@ -118,6 +126,8 @@ Prefer clicking? Use the **Deploy to Azure** button in [deploy/](deploy/README.m
 <details>
 <summary><b>Option 5: Google Cloud</b> (one line in Cloud Shell)</summary>
 
+<img src="docs/media/install-gcp.gif" alt="The Google Cloud line in Cloud Shell: IP, firewall, server, install, then the private setup link" width="760">
+
 1. Open [Google Cloud Shell](https://shell.cloud.google.com/?show=terminal).
 2. Run:
 
@@ -131,6 +141,10 @@ Prefer clicking? Use the **Deploy to Azure** button in [deploy/](deploy/README.m
 Prefer a walkthrough? [Open in Cloud Shell](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2Fopenvoiceagents%2Fvoicelabel&cloudshell_tutorial=deploy%2Fgcp%2Ftutorial.md&show=terminal) shows these steps beside the terminal.
 
 </details>
+
+**Then, the setup page.** Every option ends here: name, tagline, color and look (with a live preview), your admin account and, if you have one, your domain.
+
+<img src="docs/media/setup-page.gif" alt="The setup page: typing a brand name updates the preview, picking a color and look, creating the admin account" width="760">
 
 Every option and command: [deploy/](deploy/). To upgrade later, run the same line again; your data and branding stay.
 

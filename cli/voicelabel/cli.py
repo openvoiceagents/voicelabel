@@ -266,7 +266,7 @@ def show_link(record: Dict) -> None:
     ui.note("Keep it private: anyone who has it can create the admin account. It works until the admin exists.")
     ui.write()
     if record.get("ip"):
-        ui.write(f"  {ui.DOT} Your own domain: point its A record at {ui.bold(record['ip'])}, then enter it on the setup page.")
+        ui.write(f"  {ui.DOT} Your own domain: point its A record at {ui.bold(record['ip'])},\n    then enter the domain on the setup page.")
     ui.write(f"  {ui.DOT} See this again:  {ui.bold(f'voicelabel status {name}')}")
     ui.write(f"  {ui.DOT} Remove it all:   {ui.bold(f'voicelabel delete {name}')}")
     ui.write()
