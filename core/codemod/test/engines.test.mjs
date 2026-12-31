@@ -26,6 +26,13 @@ for (const id of engines) {
     for (const k of ["services", "health_service", "domain_restart", "login_path"]) assert.ok(manifest.install[k], `install.${k}`);
   });
 
+  test(`${id}: upgrade check exists and is executable`, () => {
+    const p = path.join(dir, "test/upgrade_data.py");
+    assert.ok(existsSync(p) && statSync(p).mode & 0o111, "test/upgrade_data.py (seed and check owner data across an update)");
+    const compose = manifest.upstream.compose_file;
+    assert.ok(compose === undefined || typeof compose === "string", "upstream.compose_file is a path");
+  });
+
   test(`${id}: hooks exist and are executable`, () => {
     for (const h of HOOKS) {
       const p = path.join(dir, "hooks", h);

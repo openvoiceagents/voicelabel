@@ -1,7 +1,7 @@
 # Weekly: for each engine, looks for a newer upstream release than the pinned tag and tries
-# the rebrand on it. If the codemod (including the navigation drift check) and the guard pass,
-# it opens a pull request that bumps the pin and starts the build workflow on it; otherwise
-# it opens an issue naming what broke.
+# the rebrand on it and compares upstream's setup file. If all pass, it opens a pull request
+# that bumps the pin and starts the build, which also runs the upgrade test (a failure there
+# opens an issue too); otherwise it opens an issue naming what broke. Nothing ships until merged.
 name: watch-upstream
 
 on:
@@ -67,6 +67,7 @@ jobs:
         if: steps.find.outputs.latest
         env:
           REPO: ${{ steps.find.outputs.repo }}
+          PINNED: ${{ steps.find.outputs.pinned }}
           LATEST: ${{ steps.find.outputs.latest }}
         run: |
           jq --arg t "$LATEST" '.upstream.pinned_tag = $t | .release = 1' "engines/$ENGINE/engine.json" > m.json
@@ -76,9 +77,24 @@ jobs:
           ok=true
           npm run -s rebrand -- "$ENGINE" > rebrand.log 2>&1 || ok=false
           npm run -s guard -- "$ENGINE" > guard.log 2>&1 || ok=false
+          # Our compose.yaml copies upstream's services; a new image, service or setting there
+          # (a Postgres major version, say) must be carried over by hand before the pin moves.
+          compose="$(jq -r '.upstream.compose_file // empty' "engines/$ENGINE/engine.json")"
+          : > compose.log
+          if [ -n "$compose" ]; then
+            keys() { grep -oE '^[[:space:]]*image:.*|^  [A-Za-z0-9_-]+:[[:space:]]*$|^[[:space:]]+-?[[:space:]]*[A-Z][A-Z0-9_]+[:=]' | sed -E 's/^[[:space:]]*-?[[:space:]]*//; s/[[:space:]]+$//; s/[:=]$//' | sort -u; }
+            git -C ".work/$ENGINE" fetch -q --depth 1 origin tag "$PINNED"
+            git -C ".work/$ENGINE" show "$PINNED:$compose" | keys > compose.old
+            keys < ".work/$ENGINE/$compose" > compose.new
+            if ! diff -u compose.old compose.new > compose.log; then
+              ok=false
+              echo "Upstream changed images, services or settings in $compose. Carry them over to engines/$ENGINE/compose.yaml, then raise the pin by hand." >> compose.log
+            fi
+          fi
           {
             echo "### Rebrand"; echo '```'; tail -n 60 rebrand.log; echo '```'
             echo "### Guard"; echo '```'; tail -n 60 guard.log; echo '```'
+            if [ -s compose.log ]; then echo "### Upstream setup file"; echo '```'; cat compose.log; echo '```'; fi
           } > report.md
           echo "ok=$ok" >> "$GITHUB_OUTPUT"
 
@@ -107,9 +123,9 @@ jobs:
         env:
           LATEST: ${{ steps.find.outputs.latest }}
         run: |
-          title="$ENGINE: rebrand fails on $LATEST"
+          title="$ENGINE: $LATEST needs attention before the pin can move"
           if gh issue list --state open --search "\"$title\" in:title" --json number --jq 'length' | grep -qx 0; then
-            { echo "The rebrand of upstream $LATEST needs attention before the pin can move. Each problem names the rule or page to update in engines/$ENGINE/codemod/."
+            { echo "Upstream $LATEST needs attention before the pin can move: a rebrand rule, a page, or a change to its setup file."
               echo; cat report.md; } > body.md
             gh issue create --title "$title" --body-file body.md
           fi

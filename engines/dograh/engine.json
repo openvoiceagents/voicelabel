@@ -4,7 +4,8 @@
   "license": "BSD-2-Clause",
   "upstream": {
     "repo": "https://github.com/dograh-hq/dograh",
-    "pinned_tag": "dograh-v1.55.0"
+    "pinned_tag": "dograh-v1.55.0",
+    "compose_file": "docker-compose.yaml"
   },
   "release": 5,
   "requirements": {

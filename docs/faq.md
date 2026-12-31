@@ -208,7 +208,14 @@ may process audio elsewhere, so choose them with the same care.
 ### How do I upgrade?
 
 Run the same install line again. It upgrades in place and keeps every agent, call,
-recording and your branding.
+recording and your branding. Before a release ships, CI installs the previous one, adds
+agents, keys and team members, updates it and checks nothing was lost.
+
+### Should I back up before upgrading?
+
+For a platform with real clients, yes. Copy the database first:
+`cd /opt/voice-platform && sudo docker compose exec postgres pg_dumpall -U postgres > backup.sql`
+(Dograh). Keep the file somewhere other than the server.
 
 ### How do I delete everything I created in the cloud?
 
@@ -313,7 +320,9 @@ running the server yourself.
 ### Do I get upstream updates and new features?
 
 Yes. Every week Voicelabel checks each supported platform for a new release, applies the
-rebrand and opens a pull request. Once merged, new images are built. Run the install line
+rebrand, compares its setup file and tests updating an existing platform. If anything
+breaks, it opens an issue instead, and nothing ships until it is fixed. Otherwise the
+update is merged, new images are built, and you run the install line
 again to upgrade.
 
 ### Can I add another open-source voice AI platform?

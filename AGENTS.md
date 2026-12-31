@@ -195,7 +195,9 @@ Before you call a change done, run what applies:
 
 CI runs the same: `npm test`, then per engine rebrand, guard, build (the UI's production
 build checks types), a fresh install on the runner, `core/installer/smoke.sh` and the
-browser tests, then publishes from `main`. It keeps the UI's installed packages between runs; changes to docs alone skip it, and a weekly run builds with
+browser tests, then the upgrade test (install the newest published release, seed owner data
+with `engines/<id>/test/upgrade_data.py`, update to the new build, check the data, brand and
+closed sign-up), then publishes from `main`. It keeps the UI's installed packages between runs; changes to docs alone skip it, and a weekly run builds with
 no caches.
 
 Commits: small and focused, with a message that says why. Do not add AI co-author or
@@ -242,9 +244,16 @@ installed.
 
 **Ship a change to an engine's images.** Raise `release` in its `engine.json`.
 
-**Move to a new upstream release.** Usually the weekly pull request does it. By hand:
-change `upstream.pinned_tag`, set `release` to 1, re-clone into `.work/`, and fix what the
-codemod and guard report. Never skip a reported problem.
+**Move to a new upstream release.** Usually the weekly pull request does it; it opens an
+issue instead when the rebrand fails, upstream's compose file changed images, services or
+settings, or the upgrade test fails. By hand: carry any compose change over to the engine's
+`compose.yaml`, change `upstream.pinned_tag`, set `release` to 1, re-clone into `.work/`, and
+fix what the codemod and guard report. Never skip a reported problem.
+
+**Change the brand record or the database an engine of ours owns.** Owners' existing data
+must keep working after they update: a new brand field is optional with a default (a test
+checks `required`), and a new LiveKit console table or column is a new migration entry, never
+an edit to a shipped one.
 
 **Add an engine.** Follow `docs/adding-an-engine.md`. The engine tests in
 `core/codemod/test/engines.test.mjs` check its manifest, hooks and rules.
@@ -276,6 +285,7 @@ no network, about ten seconds.
 | `core/security/test/scan.test.mjs` | every security rule on a small tree, and that allowlist entries need a reason and a match |
 | `core/installer/test/lib.test.sh` | every shell script parses, `lib.sh` helpers, engines' `prepare` hooks (Docker stubbed) |
 | `engines/<id>/test/*.test.mjs`, `test_*.py` | an engine's own code: for LiveKit, the console's data layer and the agent program's service mapping |
+| `engines/<id>/test/upgrade_data.py` | run by CI only, around an update: `seed` owner data on the published release, `check` it on the new build |
 
 Add a test next to the code you change. Tests build their own temporary folders; never
 point them at `/opt/voice-platform` or a real brand folder.

@@ -57,6 +57,7 @@ jobs:
     permissions:
       contents: read
       packages: write
+      issues: write
     strategy:
       fail-fast: false
       matrix:
@@ -150,6 +151,48 @@ jobs:
             .work/playwright
           retention-days: 7
 
+      # Upgrade test: what owners do when they re-run the install line. Install the newest
+      # published release, add the data an owner would have, update to this build, and check
+      # nothing was lost and sign-up is still closed. Publishing waits for it.
+      - name: "Upgrade test: find the newest published release"
+        run: |
+          image="$(docker image ls --format '{{.Repository}}' | grep '^local/' | grep -v setup-wizard | head -n1)"
+          repo="$(printf '%s' "$GITHUB_REPOSITORY" | tr 'A-Z' 'a-z')/${image#local/}"
+          token="$(curl -fsS "https://ghcr.io/token?scope=repository:$repo:pull" | jq -r .token)"
+          prev="$(curl -fsS -H "Authorization: Bearer $token" "https://ghcr.io/v2/$repo/tags/list" \
+            | jq -r '.tags[]' | grep -E -- '-rb\.[0-9]+$' | grep -vx "$IMAGE_TAG" | sort -V | tail -n1 || true)"
+          if [ -z "$prev" ]; then echo "::notice::No published $ENGINE release yet; nothing to upgrade from."; fi
+          echo "PREV_TAG=$prev" >> "$GITHUB_ENV"
+
+      - name: "Upgrade test: install the published release and add owner data"
+        if: env.PREV_TAG != ''
+        env:
+          RB_UI_URL: http://localhost
+          RB_UI_EMAIL: owner@example.com
+        run: |
+          (cd /opt/voice-platform && sudo docker compose down -v --remove-orphans) && sudo rm -rf /opt/voice-platform
+          sudo RB_SOURCE="$PWD" RB_IMAGE_TAG="$PREV_TAG" sh install.sh --engine "$ENGINE" --tls off --ip 127.0.0.1 --domain localhost --yes --force
+          sudo RB_HOME=/opt/voice-platform RB_SMOKE_PASSWORD="$RB_UI_PASSWORD" sh core/installer/smoke.sh --forbid "$DISPLAY_NAME"
+          python3 -I "engines/$ENGINE/test/upgrade_data.py" seed
+
+      - name: "Upgrade test: update to this build and check"
+        if: env.PREV_TAG != ''
+        env:
+          RB_UI_URL: http://localhost
+          RB_UI_EMAIL: owner@example.com
+        run: |
+          sudo RB_SOURCE="$PWD" sh install.sh --engine "$ENGINE" --registry local --no-pull --tls off --ip 127.0.0.1 --domain localhost --yes --force
+          health="$(jq -r .install.health_service "engines/$ENGINE/engine.json")"
+          i=0
+          until [ "$(cd /opt/voice-platform && sudo docker inspect -f '{{.State.Health.Status}}' "$(sudo docker compose ps -q "$health")" 2>/dev/null)" = healthy ]; do
+            i=$((i + 1)); [ "$i" -gt 60 ] && { echo "UPGRADE CHECK FAILED: $health not healthy after the update"; exit 1; }
+            sleep 5
+          done
+          sleep 10
+          login="$(jq -r .install.login_path "engines/$ENGINE/engine.json")"
+          curl -fsS "http://localhost$login" | grep -q "Smoke Test Calls" || { echo "UPGRADE CHECK FAILED: the brand is gone from the sign-in page"; exit 1; }
+          python3 -I "engines/$ENGINE/test/upgrade_data.py" check
+
       - name: Install log
         if: failure()
         run: sudo tail -n 200 /opt/voice-platform/state/install.log || true
@@ -170,3 +213,17 @@ jobs:
             docker tag "$image" "$target"
             docker push "$target"
           done
+
+      - name: Open an issue (upstream update branches)
+        # The weekly job opens these branches; a failure here means the new upstream release
+        # breaks the build or existing platforms, so it must not be merged as it is.
+        if: failure() && startsWith(github.ref_name, 'upstream/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="$ENGINE: ${GITHUB_REF_NAME#upstream/} fails the build or upgrade test"
+          if gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq 'length' | grep -qx 0; then
+            printf 'The build of branch %s failed. Do not merge its pull request until this is fixed.\n\nRun: %s/%s/actions/runs/%s\n' \
+              "$GITHUB_REF_NAME" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > body.md
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file body.md
+          fi

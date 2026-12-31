@@ -51,6 +51,11 @@ test("look folders are checked", () => {
 
 test("schema: a full record is valid", () => assert.equal(brandProblem(OK), null));
 
+test("schema: only name and color are required, so brand records saved by older versions stay valid", () => {
+  const schema = JSON.parse(readFileSync(path.join(here, "../../../brand/schema.json"), "utf8"));
+  assert.deepEqual([...schema.required].sort(), ["name", "primary_color"], "a new brand field must be optional with a default");
+});
+
 test("schema: messages come from the schema", () => {
   const bad = (patch) => brandProblem({ ...OK, ...patch });
   assert.equal(bad({ name: "" }), "Enter a platform name, up to 60 characters.");
